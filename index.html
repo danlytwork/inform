@@ -110,6 +110,33 @@
     }
     .btn--ghost:hover { background: #205BFF; color: #ffffff; border-color: #205BFF; }
 
+    /* Secondary call to action: outlined, sits beside a primary .btn */
+    .btn--outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--label);
+      font-size: 14px;
+      padding: 14px 28px;
+    }
+    .btn--outline:hover { background: transparent; color: var(--white); border-color: var(--white); }
+    .btn:focus-visible { outline: 2px solid #205BFF; outline-offset: 3px; }
+    .cta-pair {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Small text link with arrow, matches the pricing-note link style */
+    .text-link {
+      color: #205BFF;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .text-link:focus-visible { outline: 2px solid #205BFF; outline-offset: 3px; border-radius: 4px; }
+
     /* ================= REVEAL ================= */
     .reveal {
       opacity: 0;
@@ -365,6 +392,12 @@
       transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
     }
     .feature-media:hover img { transform: translateY(-6px); }
+    .feature-media picture { display: block; width: 100%; max-width: 300px; }
+    .feature-media img.feature-photo {
+      aspect-ratio: 4 / 5;
+      height: auto;
+      object-fit: cover;
+    }
 
     /* ================= PHASE GRID ================= */
     .phase-section {
@@ -459,6 +492,16 @@
       line-height: 1.75;
     }
     .philosophy-body p:last-child { color: var(--white); font-weight: 400; }
+    .philosophy-sign {
+      margin-top: 22px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .philosophy-sign::before { content: '\2014\00a0'; }
     .philosophy-media {
       display: flex;
       justify-content: center;
@@ -691,6 +734,136 @@
       margin-top: 18px;
     }
 
+    .pricing-chat-link {
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* ================= FREE CHAT BOOKING ================= */
+    .free-chat-section {
+      padding: clamp(60px, 9vw, 110px) 0;
+      text-align: center;
+      scroll-margin-top: 90px; /* fixed nav */
+    }
+    .free-chat-section h2 {
+      font-size: clamp(24px, 3.4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      max-width: 640px;
+      margin: 18px auto 0;
+    }
+    .free-chat-sub {
+      font-weight: 300;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 16px auto 0;
+    }
+    .free-chat-frame {
+      max-width: 860px;
+      margin: 40px auto 0;
+      background: var(--card);
+      border: 1px solid var(--rule-mid);
+      border-radius: 20px;
+      padding: clamp(8px, 1.5vw, 14px);
+      overflow: hidden;
+      text-align: left;
+    }
+    /* Fixed frame height (overrides Splose's auto-resize) so the section is
+       shorter and the page height is stable for cold /#free-chat links.
+       Splose content beyond this scrolls inside the frame. */
+    .free-chat-frame iframe {
+      height: 600px !important;
+      border-radius: 12px;
+      background: var(--card-2);
+    }
+    @media (max-width: 760px) {
+      .free-chat-frame iframe { height: 720px !important; }
+    }
+
+    /* ================= FAQ ================= */
+    .faq {
+      max-width: 720px;
+      margin: 48px auto 0;
+      text-align: left;
+    }
+    .faq-list {
+      border: 1px solid var(--rule-mid);
+      border-radius: 20px;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .faq-item + .faq-item { border-top: 1px solid var(--rule-mid); }
+    .faq-q { margin: 0; font-size: inherit; font-weight: inherit; }
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 22px;
+      background: transparent;
+      border: 0;
+      color: var(--white);
+      font-family: 'Geist', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+    .faq-btn:hover { background: var(--card-2); }
+    .faq-btn:focus-visible { outline: 2px solid #205BFF; outline-offset: -2px; }
+    .faq-icon {
+      position: relative;
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      transition: transform 0.3s ease;
+    }
+    .faq-icon::before,
+    .faq-icon::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 1.5px;
+      margin-top: -0.75px;
+      background: var(--muted);
+    }
+    .faq-icon::after { transform: rotate(90deg); }
+    .faq-btn[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
+    .faq-panel {
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      transition: height 0.3s ease, visibility 0s linear 0.3s;
+    }
+    .faq-panel.is-open {
+      visibility: visible;
+      transition: height 0.3s ease, visibility 0s;
+    }
+    .faq-body {
+      padding: 0 22px 22px;
+      font-weight: 300;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .faq-body p + p,
+    .faq-body p + ul,
+    .faq-body ul + p { margin-top: 12px; }
+    .faq-body ul,
+    .faq-body ol { padding-left: 20px; margin-top: 10px; }
+    .faq-body li + li { margin-top: 4px; }
+    .faq-body a { color: #205BFF; text-decoration: none; }
+    .faq-body a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-panel, .faq-icon { transition: none; }
+    }
+
     /* ================= FINAL CTA ================= */
     .final-cta {
       padding: clamp(70px, 10vw, 130px) 0;
@@ -705,7 +878,15 @@
       margin: 0 auto;
     }
     .final-cta .ghost-line { color: var(--muted); font-weight: 300; display: block; }
-    .final-cta .btn { margin-top: 34px; }
+    .final-cta-sub {
+      font-weight: 300;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 22px auto 0;
+    }
+    .final-cta .cta-pair { margin-top: 34px; }
 
     /* ================= CONTACT FOOTER ================= */
     .contact-section {
@@ -840,9 +1021,10 @@
     <img class="hero-bg" src="assets/landing-v2/hero-background.jpg" alt="" loading="eager">
     <div class="wrap">
       <h1 class="reveal visible">The app redefining injury rehab.</h1>
-      <p class="hero-sub reveal visible" data-delay="1">Last resort or first choice. Inform is ready to guide your recovery, structure your sessions &amp; get you back on the field, track or weights.</p>
-      <div class="hero-cta reveal visible" data-delay="2">
+      <p class="hero-sub reveal visible" data-delay="1">Whether it&rsquo;s your last resort or first choice, Inform is ready to guide your recovery, structure your sessions &amp; get you back on the field.</p>
+      <div class="hero-cta cta-pair reveal visible" data-delay="2">
         <a href="#pricing" class="btn">Sign up now</a>
+        <a href="#free-chat" class="btn btn--outline">Book a FREE chat</a>
       </div>
     </div>
   </section>
@@ -899,7 +1081,10 @@
           <p>Limb symmetry above 80%. Single leg press past bodyweight. No pain on landing. Every phase has a number attached, and you don&rsquo;t advance until you hit it. That&rsquo;s what separates a program that compounds week over week from a plateau you can&rsquo;t explain, or a comeback you rushed and are now paying for.</p>
         </div>
         <div class="feature-media reveal" data-delay="1">
-          <img src="assets/landing-v2/phone-graph.jpg" alt="Inform app screen comparing recovery with and without a physio" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="assets/landing-v2/workout-300.webp 1x, assets/landing-v2/workout-600.webp 2x">
+            <img class="feature-photo" src="assets/landing-v2/workout.jpg" width="300" height="375" alt="Athlete gripping a 14 kg kettlebell in a hip hinge, ready to lift it from the gym floor" loading="lazy" decoding="async">
+          </picture>
         </div>
       </div>
 
@@ -917,45 +1102,377 @@
     </div>
   </section>
 
-  <!-- ================= PHASE GRID ================= -->
-  <section class="phase-section" id="standard">
-    <div class="wrap">
-      <span class="eyebrow reveal">The Standard</span>
-      <p class="reveal" data-delay="1">
-        <span class="headline-bold">Progression isn&rsquo;t a calendar.</span>
-        <span class="headline-ghost">It&rsquo;s a checkpoint.</span>
-      </p>
-      <p class="phase-sub reveal" data-delay="2">You don&rsquo;t move forward because time passed. You move forward because you qualified. Every phase has a threshold. Here&rsquo;s what clearing one actually looks like.</p>
-
-      <div class="phase-grid">
-        <div class="phase-card reveal" data-delay="1">
-          <div class="phase-num">01</div>
-          <div class="phase-label">Protect</div>
-          <div class="phase-desc">Pain and swelling controlled. Range of motion restored.</div>
+  <!-- ================= CHECKPOINT (scroll-driven progression; source: reference/inform-checkpoint.html) ================= -->
+  <!-- Colours, fonts and the sticky offset are CSS variables on .ck. Stage content lives in the <ol class="ck-stages"> list: edit the list, not the script. -->
+  <style>
+  /* ===== Inform checkpoint: tokens. Point these at the site's own tokens. ===== */
+  .ck{
+    --ck-accent:var(--green);     /* site progress accent */
+    --ck-bg:var(--ink);                  /* section background */
+    --ck-surface:var(--card);          /* band and KPI card */
+    --ck-text:var(--white);             /* headings, lit labels */
+    --ck-body:var(--muted);             /* body copy */
+    --ck-muted:var(--label);               /* unreached labels */
+    --ck-rule:var(--rule);
+    --ck-rule-mid:var(--rule-mid);
+    --ck-font:'Geist',-apple-system,sans-serif;             /* use the site's sans-serif */
+    --ck-font-mono:'Geist Mono',monospace; /* band labels, eyebrow, ticker captions */
+    --ck-font-num:'Doto',monospace; /* big numerals (ticker, stage number) */
+    --ck-weight-heavy:800;         /* heaviest weight of the site's sans-serif: checkpoint labels */
+    --ck-top:73px;                  /* fixed .nav height */
+    --ck-scroll:540vh;             /* total scroll distance for the whole section */
+    --ck-gutter:clamp(24px,5vw,64px);
+    --ck-max:1160px;
+  }
+  
+  
+  .ck{position:relative;height:var(--ck-scroll);background:var(--ck-bg);color:var(--ck-body);font-family:var(--ck-font);font-weight:300;line-height:1.7;box-sizing:border-box}
+  .ck *,.ck *::before,.ck *::after{box-sizing:border-box}
+  .ck-stick{position:sticky;top:var(--ck-top);height:calc(100vh - var(--ck-top));height:calc(100svh - var(--ck-top));overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:28px 0}
+  .ck-tex,.ck-grid{position:absolute;inset:0;pointer-events:none}
+  .ck-tex{z-index:1;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(255,255,255,.045) 2px,rgba(255,255,255,.045) 3px)}
+  .ck-grid{z-index:2;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:64px 64px}
+  .ck:not([data-texture]) .ck-tex,.ck:not([data-texture]) .ck-grid{display:none}
+  .ck-wrap{position:relative;z-index:5;width:100%;max-width:var(--ck-max);margin:0 auto;padding:0 var(--ck-gutter)}
+  .ck-eyebrow{font-family:var(--ck-font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ck-muted);display:flex;align-items:center;gap:14px;line-height:1.4}
+  .ck-eyebrow::after{content:'';flex:1;height:1px;background:var(--ck-rule)}
+  .ck-head{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;margin:20px 0}
+  .ck-hl{flex:1;min-width:0}
+  .ck-h2{font-size:clamp(26px,3.2vw,40px);line-height:1;letter-spacing:-.03em;margin:0;font-weight:inherit}
+  .ck-bold{display:block;font-weight:700;color:var(--ck-text)}
+  .ck-ghost{display:block;font-weight:300;color:var(--ck-body)}
+  
+  /* ticker */
+  .ck-ticker{display:flex;gap:28px;margin-top:28px}
+  .ck:not(.ck-js) .ck-ticker,.ck:not(.ck-js) .ck-hint{display:none}
+  .ck-rl{font-family:var(--ck-font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ck-muted);line-height:1.4;margin-bottom:6px}
+  .ck-rv{font-family:var(--ck-font-num);font-size:34px;line-height:1;letter-spacing:.02em;color:var(--ck-text);font-variant-numeric:tabular-nums}
+  .ck-rv small{font-size:16px;color:var(--ck-muted)}
+  .ck-stg{color:var(--ck-accent)}
+  
+  /* stage content (the list is the source of truth; no-JS shows it as a plain list) */
+  .ck-stages{list-style:none;margin:0;padding:0;width:min(360px,40%);flex-shrink:0}
+  .ck:not(.ck-js) .ck-stages{width:100%}
+  .ck:not(.ck-js) .ck-stage{margin-bottom:32px}
+  .ck-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .ck-top{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+  .ck-pn{grid-row:1/3;font-family:var(--ck-font-num);font-size:36px;line-height:1;color:var(--ck-accent)}
+  .ck-title{margin:0;font-size:20px;line-height:1.1;letter-spacing:-.025em;font-weight:600;color:var(--ck-text)}
+  .ck-sub{margin:0;font-size:20px;line-height:1.1;letter-spacing:-.025em;font-weight:300;color:var(--ck-body)}
+  .ck-body{margin:0;font-size:13px;line-height:1.65;letter-spacing:-.01em;border-left:1px solid var(--ck-rule-mid);padding-left:16px}
+  .ck-kpi{margin:2px 0 0;display:inline-flex;flex-direction:column;gap:6px;align-self:start;justify-self:start;background:var(--ck-surface);border:1px solid var(--ck-rule);padding:12px 16px}
+  .ck-kpi b{font-family:var(--ck-font-mono);font-weight:400;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ck-muted)}
+  .ck-kpi span{font-weight:600;font-size:15px;letter-spacing:-.02em;color:var(--ck-text)}
+  .ck-js .ck-stages{display:grid}
+  .ck-js .ck-stage{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .5s cubic-bezier(.16,1,.3,1);pointer-events:none}
+  .ck-js .ck-stage.is-active{opacity:1;transform:none}
+  .ck-js .ck-stage.is-preview{opacity:.35;transform:none}
+  
+  /* graphic */
+  .ck-track{position:relative;height:clamp(220px,34vh,290px);margin-top:8px}
+  .ck-world{position:absolute;inset:0;will-change:transform}
+  .ck-band{position:absolute;left:0;right:0;top:50%;height:30%;display:flex;gap:1px;background:var(--ck-rule)}
+  .ck-seg{position:relative;background:var(--ck-surface);border-top:1px solid var(--ck-rule-mid);overflow:hidden;transition:border-color .3s ease}
+  .ck-fill{position:absolute;inset:0;background:rgba(71,211,134,.16);transform:scaleX(0);transform-origin:left}
+  .ck-lab{position:relative;display:block;padding:10px 12px;font-family:var(--ck-font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ck-muted);transition:color .3s ease;white-space:nowrap}
+  .ck-lab i{font-style:normal}
+  .ck-seg.is-lit{border-top-color:var(--ck-accent)}
+  .ck-seg.is-lit .ck-lab{color:var(--ck-text)}
+  .ck-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:3;pointer-events:none}
+  .ck-ghostline{fill:none;stroke:var(--ck-rule-mid);stroke-width:1;vector-effect:non-scaling-stroke}
+  .ck-draw{fill:none;stroke:var(--ck-accent);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+  .ck-mk{position:absolute;z-index:4;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--ck-bg);border:1px solid var(--ck-rule-mid);transition:background .25s ease,border-color .25s ease}
+  .ck-mk.is-on{background:var(--ck-accent);border-color:var(--ck-accent)}
+  .ck-headdot{position:absolute;z-index:5;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:var(--ck-text);opacity:0}
+  .ck-cap{position:absolute;z-index:4;top:calc(80% + 12px);transform:translateX(-50%);text-align:center;font-family:var(--ck-font);font-weight:var(--ck-weight-heavy);font-size:12px;letter-spacing:-.01em;line-height:1.2;color:var(--ck-muted);white-space:nowrap;transition:color .3s ease,opacity .35s ease}
+  .ck-cap.is-on{color:var(--ck-accent)}
+  .ck-hint{position:absolute;z-index:5;left:0;right:0;bottom:18px;text-align:center;font-family:var(--ck-font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ck-muted);transition:opacity .3s ease}
+  
+  /* mobile: the graphic is wider than the screen and a camera follows the head; at the end it zooms out to fit */
+  @media (max-width:760px){
+    .ck-head{flex-direction:column;align-items:flex-start;gap:20px}
+    .ck-stages,.ck-js .ck-stages{width:100%}
+    .ck-rv{font-size:26px}
+    .ck-ticker{margin-top:16px;gap:24px}
+    .ck-pn{display:none}
+    .ck-top{grid-template-columns:1fr}
+    .ck-stage{gap:8px}
+    .ck-kpi{padding:10px 14px}
+    .ck:not(.ck-cam) .ck-lab{padding:8px 6px;font-size:9px;letter-spacing:.06em}
+    .ck:not(.ck-cam) .ck-lab i,.ck:not(.ck-cam) .ck-w{display:none}
+    .ck:not(.ck-cam) .ck-cap{font-size:11px}
+    .ck:not(.ck-cam) .ck-cap:last-of-type{transform:translateX(-100%)}
+    .ck-cam .ck-track{overflow:hidden}
+    .ck-cam .ck-world{right:auto;left:8px;width:1100px}
+    .ck-cam .ck-lab{width:max-content;will-change:transform;transition:opacity .35s ease,color .3s ease}
+    .ck-cam .ck-world.is-overview .ck-lab,.ck-cam .ck-world.is-overview .ck-cap{opacity:0}
+  }
+  /* reduced motion: no scroll track, everything lit and static */
+  .ck.ck-static{height:auto}
+  .ck.ck-static .ck-stick{position:relative;top:auto;height:auto;padding:56px 0}
+  .ck.ck-static .ck-hint{display:none}
+  .ck.ck-static .ck-head{flex-direction:column}
+  .ck.ck-static .ck-stages{display:block;width:100%}
+  .ck.ck-static .ck-stage{opacity:1;transform:none;pointer-events:auto;margin-bottom:28px}
+  @media (prefers-reduced-motion:reduce){.ck *{transition:none!important;animation:none!important}}
+  
+  /* ===== Inform site integration: shapes, numerals, lead copy, empty fields ===== */
+  .ck-band{border-radius:12px;overflow:hidden}
+  .ck-kpi{border-radius:12px}
+  .ck-rv,.ck-pn{font-weight:700}
+  .ck-lead{margin:18px 0 0;max-width:520px;font-size:15px;line-height:1.7;color:var(--ck-body)}
+  .ck-sub:empty,.ck-body:empty{display:none}
+  .ck .eyebrow{margin-bottom:4px}
+  </style>
+  
+  <section class="ck" id="standard" aria-label="Recovery progression, five checkpoints" data-start-y="236">
+    <div class="ck-stick">
+      <div class="ck-tex"></div><div class="ck-grid"></div>
+      <div class="ck-wrap">
+        <span class="eyebrow">The Standard</span>
+        <div class="ck-head">
+          <div class="ck-hl">
+            <h2 class="ck-h2"><span class="ck-bold">Progression isn&rsquo;t a calendar.</span><span class="ck-ghost">It&rsquo;s a checkpoint.</span></h2>
+            <p class="ck-lead">You don&rsquo;t move forward because time passed. You move forward because you qualified. Every phase has a threshold. Here&rsquo;s what clearing one actually looks like.</p>
+            <div class="ck-ticker" aria-hidden="true">
+              <div><div class="ck-rl">Stage</div><div class="ck-rv ck-stg">00<small> / 05</small></div></div>
+              <div><div class="ck-rl">Progress</div><div class="ck-rv ck-pct">000<small>%</small></div></div>
+            </div>
+          </div>
+  
+          <!-- STAGES: one <li> per stage, in order. See reference/inform-checkpoint-README.md for data-weight and data-line.
+               TODO [NEED: subhead (.ck-sub) and body (.ck-body) copy per stage from Teneka]. Empty fields are hidden.
+               Weights 14/18/30/22/16 are the prototype's: confirm the real proportions with Daniel. -->
+          <ol class="ck-stages">
+            <li class="ck-stage" data-name="Protect" data-weight="14" data-line="0.429:224,0.714:240,1:204">
+              <div class="ck-top"><span class="ck-pn" aria-hidden="true">01</span><div><h3 class="ck-title">Protect.</h3><p class="ck-sub"></p></div></div>
+              <p class="ck-body"></p>
+              <p class="ck-kpi"><b>Checkpoint KPI</b><span>Pain and swelling controlled. Range of motion restored.</span></p>
+            </li>
+            <li class="ck-stage" data-name="Rebuild" data-weight="18" data-line="0.333:180,0.556:196,0.778:162,1:144">
+              <div class="ck-top"><span class="ck-pn" aria-hidden="true">02</span><div><h3 class="ck-title">Rebuild.</h3><p class="ck-sub"></p></div></div>
+              <p class="ck-body"></p>
+              <p class="ck-kpi"><b>Checkpoint KPI</b><span>Quad strength above 70% of unaffected side.</span></p>
+            </li>
+            <li class="ck-stage" data-name="Reload" data-weight="30" data-line="0.2:152,0.333:120,0.5:132,0.667:102,0.833:112,1:88">
+              <div class="ck-top"><span class="ck-pn" aria-hidden="true">03</span><div><h3 class="ck-title">Reload.</h3><p class="ck-sub"></p></div></div>
+              <p class="ck-body"></p>
+              <p class="ck-kpi"><b>Checkpoint KPI</b><span>Single leg press above 1.2x bodyweight.</span></p>
+            </li>
+            <li class="ck-stage" data-name="Return" data-weight="22" data-line="0.273:94,0.455:66,0.636:74,1:54">
+              <div class="ck-top"><span class="ck-pn" aria-hidden="true">04</span><div><h3 class="ck-title">Return.</h3><p class="ck-sub"></p></div></div>
+              <p class="ck-body"></p>
+              <p class="ck-kpi"><b>Checkpoint KPI</b><span>Back to doing what you love. Limb symmetry index above 90%. No pain on landing.</span></p>
+            </li>
+            <li class="ck-stage" data-name="Qualified" data-weight="16" data-line="0.375:46,0.625:52,1:32">
+              <div class="ck-top"><span class="ck-pn" aria-hidden="true">05</span><div><h3 class="ck-title">Qualified.</h3><p class="ck-sub"></p></div></div>
+              <p class="ck-body"></p>
+              <p class="ck-kpi"><b>Checkpoint KPI</b><span>Cleared for sport. Not by date, by data.</span></p>
+            </li>
+          </ol>
         </div>
-        <div class="phase-card reveal" data-delay="2">
-          <div class="phase-num">02</div>
-          <div class="phase-label">Rebuild</div>
-          <div class="phase-desc">Quad strength above 70% of unaffected side.</div>
-        </div>
-        <div class="phase-card reveal" data-delay="3">
-          <div class="phase-num">03</div>
-          <div class="phase-label">Reload</div>
-          <div class="phase-desc">Single leg press above 1.2x bodyweight.</div>
-        </div>
-        <div class="phase-card reveal" data-delay="4">
-          <div class="phase-num">04</div>
-          <div class="phase-label">Return</div>
-          <div class="phase-desc">Back to doing what you love. Limb symmetry index above 90%. No pain on landing.</div>
-        </div>
-        <div class="phase-card reveal" data-delay="5">
-          <div class="phase-num">05</div>
-          <div class="phase-label">Qualified</div>
-          <div class="phase-desc">Cleared for sport. Not by date, by data.</div>
-        </div>
+        <!-- the band, line, markers and checkpoint labels are built here by the script -->
       </div>
+      <div class="ck-hint">Scroll to begin</div>
     </div>
   </section>
+  
+  <script>
+  (function(){
+    function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+    function pad(n,w){n=String(n);while(n.length<w)n='0'+n;return n}
+    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  
+    function init(root){
+      var stages=[].slice.call(root.querySelectorAll('.ck-stage'));
+      if(!stages.length)return;
+      var n=stages.length;
+      var mq=window.matchMedia('(max-width:760px)');
+      var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var stick=root.querySelector('.ck-stick');
+      var wrap=root.querySelector('.ck-wrap');
+      var W=1100; /* mobile graphic width in px */
+      var RADIUS=8; /* corner rounding, in the 1000 x 300 line space */
+  
+      /* stage widths, normalised to percentages, and the boundaries between them */
+      var wts=stages.map(function(s){return parseFloat(s.getAttribute('data-weight'))||1});
+      var sum=wts.reduce(function(a,b){return a+b},0);
+      var pc=wts.map(function(w){return w/sum*100});
+      var bounds=[0];
+      pc.forEach(function(w,i){bounds.push(bounds[i]+w)});
+      bounds[n]=100;
+  
+      /* the raw line: a start point, then each stage's waypoints, the last one sitting on the checkpoint */
+      var startY=parseFloat(root.getAttribute('data-start-y'))||236;
+      var RAW=[[0,startY]];
+      stages.forEach(function(s,i){
+        var spec=(s.getAttribute('data-line')||'1:'+startY).split(',');
+        spec.forEach(function(pair){
+          var a=pair.split(':');
+          RAW.push([(bounds[i]+parseFloat(a[0])*pc[i])*10,parseFloat(a[1])]);
+        });
+      });
+  
+      /* build the graphic */
+      var segHtml='',capHtml='',mkHtml='';
+      stages.forEach(function(s,i){
+        segHtml+='<div class="ck-seg" style="flex:'+pc[i]+'"><div class="ck-fill"></div><span class="ck-lab">'+pad(i+1,2)+' <i>'+esc(s.getAttribute('data-name')||'')+'</i></span></div>';
+        mkHtml+='<i class="ck-mk" style="left:'+bounds[i+1]+'%;top:50%"></i>';
+        capHtml+='<span class="ck-cap" style="left:'+bounds[i+1]+'%"><span class="ck-w">'+esc(root.getAttribute('data-checkpoint-label')||'Checkpoint')+' </span>'+pad(i+1,2)+'</span>';
+      });
+      var track=document.createElement('div');
+      track.className='ck-track';
+      track.setAttribute('aria-hidden','true');
+      track.innerHTML='<div class="ck-world"><div class="ck-band">'+segHtml+'</div><svg class="ck-svg" viewBox="0 0 1000 300" preserveAspectRatio="none"><path class="ck-ghostline"></path><path class="ck-draw"></path></svg>'+mkHtml+capHtml+'<i class="ck-headdot"></i></div>';
+      wrap.appendChild(track);
+  
+      var world=track.querySelector('.ck-world');
+      var path=track.querySelector('.ck-draw');
+      var ghost=track.querySelector('.ck-ghostline');
+      var segs=[].slice.call(track.querySelectorAll('.ck-seg'));
+      var fills=segs.map(function(s){return s.querySelector('.ck-fill')});
+      var labs=segs.map(function(s){return s.querySelector('.ck-lab')});
+      var marks=[].slice.call(track.querySelectorAll('.ck-mk'));
+      var caps=[].slice.call(track.querySelectorAll('.ck-cap'));
+      var head=track.querySelector('.ck-headdot');
+      var stg=root.querySelector('.ck-stg');
+      var pct=root.querySelector('.ck-pct');
+      var hint=root.querySelector('.ck-hint');
+      root.classList.add('ck-js');
+  
+      /* round each corner of the raw line with a small curve, then sample it densely, so the drawn line, the head and the checkpoint markers all use the same points */
+      var PTS=[RAW[0]];
+      (function(){
+        var i,k;
+        for(i=1;i<RAW.length-1;i++){
+          var P=RAW[i],A=RAW[i-1],B=RAW[i+1];
+          var d1=Math.hypot(A[0]-P[0],A[1]-P[1]),d2=Math.hypot(B[0]-P[0],B[1]-P[1]);
+          var rr=Math.min(RADIUS,d1/2,d2/2);
+          var x1=P[0]+(A[0]-P[0])/d1*rr,y1=P[1]+(A[1]-P[1])/d1*rr;
+          var x2=P[0]+(B[0]-P[0])/d2*rr,y2=P[1]+(B[1]-P[1])/d2*rr;
+          for(k=0;k<=8;k++){
+            var u=k/8,a=(1-u)*(1-u),b=2*u*(1-u),c=u*u;
+            PTS.push([a*x1+b*P[0]+c*x2,a*y1+b*P[1]+c*y2]);
+          }
+        }
+        PTS.push(RAW[RAW.length-1]);
+        var d='M'+PTS.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' L');
+        path.setAttribute('d',d);
+        ghost.setAttribute('d',d);
+        marks.forEach(function(m,j){
+          var bx=bounds[j+1]*10;
+          for(var q=1;q<PTS.length;q++){
+            if(PTS[q][0]>=bx){
+              var q0=PTS[q-1],q1=PTS[q],f=(bx-q0[0])/((q1[0]-q0[0])||1);
+              m.style.top=((q0[1]+(q1[1]-q0[1])*f)/300*100)+'%';
+              break;
+            }
+          }
+        });
+      })();
+  
+      /* where is the head at progress f (0 to 1)? The stroke is non-scaling, so dash lengths are in screen pixels: measure in screen space. */
+      function locate(f,sx,sy){
+        var seg=[],tot=0,i,dx,dy,l;
+        for(i=1;i<PTS.length;i++){dx=(PTS[i][0]-PTS[i-1][0])*sx;dy=(PTS[i][1]-PTS[i-1][1])*sy;l=Math.sqrt(dx*dx+dy*dy);seg.push(l);tot+=l}
+        var target=f*tot,acc=0;
+        for(i=0;i<seg.length;i++){
+          if(acc+seg[i]>=target||i===seg.length-1){
+            var u=seg[i]?clamp((target-acc)/seg[i],0,1):0;
+            return{x:PTS[i][0]+(PTS[i+1][0]-PTS[i][0])*u,y:PTS[i][1]+(PTS[i+1][1]-PTS[i][1])*u,len:target,tot:tot};
+          }
+          acc+=seg[i];
+        }
+      }
+  
+      function isCam(){return mq.matches&&!reduce}
+      function camWidth(p){
+        if(!root.classList.contains('ck-cam'))return;
+        var vw=track.clientWidth-16;
+        var t=clamp((p-0.9)/0.1,0,1);
+        var e=1-Math.pow(1-t,3);
+        world.style.width=(W+(vw-W)*e)+'px';
+      }
+      function camera(p,xp){
+        if(!root.classList.contains('ck-cam')){
+          labs.forEach(function(l){l.style.transform=''});
+          world.style.transform='';world.style.width='';world.classList.remove('is-overview');
+          return;
+        }
+        var vw=track.clientWidth-16;
+        var t=clamp((p-0.9)/0.1,0,1);
+        var w=world.offsetWidth;
+        var tx=clamp(xp/100*w-0.35*vw,0,Math.max(0,w-vw));
+        world.style.transform='translateX('+(-tx)+'px)';
+        /* keep each stage name pinned inside its segment while that segment is on screen */
+        segs.forEach(function(sg,i){
+          var l=labs[i],left=bounds[i]/100*w,sw=(bounds[i+1]-bounds[i])/100*w;
+          l.style.transform='translateX('+clamp(tx-left,0,Math.max(0,sw-l.offsetWidth))+'px)';
+        });
+        world.classList.toggle('is-overview',t>0.35);
+      }
+  
+      var lastP=0;
+      function render(p){
+        lastP=p;
+        camWidth(p);
+        var pt=locate(p,world.offsetWidth/1000,world.offsetHeight/300);
+        path.style.strokeDasharray=pt.tot;
+        path.style.strokeDashoffset=pt.tot-pt.len;
+        var xp=pt.x/10;
+        head.style.left=xp+'%';
+        head.style.top=(pt.y/300*100)+'%';
+        head.style.opacity=p>0?1:0;
+        camera(p,xp);
+        var active=-1;
+        segs.forEach(function(s,i){
+          var f=p<=0?0:clamp((xp-bounds[i])/(bounds[i+1]-bounds[i]),0,1);
+          fills[i].style.transform='scaleX('+f+')';
+          s.classList.toggle('is-lit',f>0);
+          if(f>0)active=i;
+        });
+        marks.forEach(function(m,i){
+          var on=p>0&&xp>=bounds[i+1]-0.01;
+          m.classList.toggle('is-on',on);
+          caps[i].classList.toggle('is-on',on);
+        });
+        stages.forEach(function(s,i){
+          s.classList.toggle('is-active',i===active);
+          s.classList.toggle('is-preview',active<0&&i===0);
+        });
+        if(pct)pct.innerHTML=pad(Math.round(p*100),3)+'<small>%</small>';
+        if(stg)stg.innerHTML=pad(active+1,2)+'<small> / '+pad(n,2)+'</small>';
+        if(hint)hint.style.opacity=p>0.01?0:1;
+      }
+  
+      if(reduce){
+        root.classList.add('ck-static');
+        render(1);
+        return;
+      }
+  
+      var ticking=false;
+      function update(){
+        ticking=false;
+        var r=root.getBoundingClientRect();
+        var offset=parseFloat(window.getComputedStyle(stick).top)||0;
+        var total=root.offsetHeight-stick.offsetHeight;
+        var raw=total>0?clamp((offset-r.top)/total,0,1):0;
+        render(clamp((raw-0.04)/0.9,0,1));
+      }
+      function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+      function setMode(){root.classList.toggle('ck-cam',isCam())}
+      window.addEventListener('scroll',onScroll,{passive:true});
+      window.addEventListener('resize',function(){setMode();onScroll()});
+      setMode();
+      render(0);
+      update();
+    }
+  
+    var roots=document.querySelectorAll('.ck');
+    for(var i=0;i<roots.length;i++)init(roots[i]);
+  })();
+  </script>
 
   <!-- ================= PHILOSOPHY ================= -->
   <section class="philosophy-section" id="story">
@@ -963,15 +1480,16 @@
       <div class="philosophy-grid">
         <div class="philosophy-copy reveal">
           <span class="eyebrow">Human in the loop</span>
-          <h2 class="reveal" data-delay="1">The judgment stays human.<span class="ghost-line">The infrastructure scales.</span></h2>
+          <h2 class="reveal" data-delay="1">Recovery shouldn&rsquo;t depend on who you are.</h2>
           <div class="philosophy-body reveal" data-delay="2">
-            <p>This isn&rsquo;t AI replacing a physio. It&rsquo;s AI doing the parts a physio shouldn&rsquo;t have to.</p>
-            <p>Every protocol is written by a physiotherapist with over ten years treating professional athletes in the WAFL, A-League and W-League. The system handles tracking, progression logic and reminders.</p>
-            <p>The clinical judgment behind every plan is entirely human.</p>
+            <p>At a professional club, someone is always watching how an injury responds: what&rsquo;s improving, what isn&rsquo;t, and what comes next. Everywhere else, you get a short appointment every couple of weeks and a sheet of exercises.</p>
+            <p>I&rsquo;ve spent over ten years looking after professional athletes in the WAFL, A-League and W-League. I built Inform so that standard of attention isn&rsquo;t reserved for people who get paid to play.</p>
+            <p>The judgement is mine. The technology makes sure it reaches you every day, not just in the room.</p>
           </div>
+          <p class="philosophy-sign reveal" data-delay="3">Teneka Araya, sports physiotherapist</p>
         </div>
         <div class="philosophy-media reveal" data-delay="1">
-          <img src="assets/landing-v2/physio-treatment.jpg" alt="Inform physiotherapist treating an athlete" loading="lazy">
+          <img src="assets/landing-v2/physio-treatment.jpg" alt="Teneka Araya, sports physiotherapist, treating an athlete" loading="lazy">
         </div>
       </div>
     </div>
@@ -1012,6 +1530,7 @@
       </div>
 
       <p class="pricing-note reveal visible" data-delay="5">Billed per chosen cycle. Commit only to your chosen term. Cancel anytime. <a href="manage.html" style="color:#205BFF;text-decoration:none;">Manage subscription →</a></p>
+      <p class="pricing-chat-link reveal visible" data-delay="5">Not sure which plan? <a href="#free-chat" class="text-link">Book a free 10 min chat →</a></p>
     </div>
   </section>
 
@@ -1054,8 +1573,101 @@
   <section class="final-cta">
     <div class="wrap">
       <h2 class="reveal">Stop guessing what comes next.<span class="ghost-line">Recover like the professionals.</span></h2>
-      <div class="reveal" data-delay="1">
+      <p class="final-cta-sub reveal" data-delay="1">Not ready to sign up? Book a free 10 minute chat with Teneka to talk through Inform and where it fits in your recovery.</p>
+      <div class="cta-pair reveal" data-delay="2">
         <a href="#pricing" class="btn">Sign up now</a>
+        <a href="#free-chat" class="btn btn--outline">Book a FREE chat</a>
+      </div>
+      <!-- ================= FAQ (Teneka's wording) ================= -->
+      <div class="faq" id="faq">
+        <div class="faq-list reveal" data-delay="3">
+
+          <div class="faq-item">
+            <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">What actually is Inform?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-body">
+              <p>Inform is a rehab and injury-prevention program that lives on your phone, written by a sports physio who works in professional sport. Tell it your injury or your goal and it builds your plan: what to do each day, how to do it (with video), and why it matters. You only move to the next phase once you pass set strength and function checks, not because a certain number of weeks has gone by.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">What do I get with my subscription?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="faq-a2" role="region" aria-labelledby="faq-q2"><div class="faq-body">
+              <p>Every plan unlocks the whole app, so nothing is held back on cheaper tiers:</p>
+              <ul>
+                <li>A phase-based program for your injury or training goal</li>
+                <li>Daily sessions with exercise videos and the clinical reasoning behind each one</li>
+                <li>Benchmark tests that decide when you&rsquo;re ready to progress</li>
+                <li>Symptom and progress tracking, so you can see you&rsquo;re improving and not just guessing</li>
+                <li>New programs as they&rsquo;re released</li>
+                <li>Messaging platform with your physio</li>
+              </ul>
+              <p>Choose weekly, monthly or a longer plan. Weekly and monthly plans can be cancelled anytime. <a href="#pricing">See pricing →</a></p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">How do I sign up?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="faq-a3" role="region" aria-labelledby="faq-q3"><div class="faq-body">
+              <ol>
+                <li>Sign up at informapp.com.au. <a href="#pricing">Choose your plan</a>, create your account and pay securely online.</li>
+                <li>Download the Inform app from the App Store or Google Play.</li>
+                <li>Log in with the same email and password.</li>
+                <li>Create a case to start your rehab.</li>
+              </ol>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">I&rsquo;ve signed up. Now what?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq-body">
+              <p>Once you&rsquo;ve downloaded the app and logged in, answer a few quick questions about your injury or goal, where you&rsquo;re at and how you train. Your plan is built from your answers, and your first session is ready straight away.</p>
+              <ul>
+                <li>Open the app each day to see that day&rsquo;s session and do the exercises</li>
+                <li>Log how you&rsquo;re feeling and your pain level so your progress gets tracked</li>
+                <li>Turn on notifications to never miss a message from your physio</li>
+              </ul>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Is Inform right for me?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="faq-a5" role="region" aria-labelledby="faq-q5"><div class="faq-body">
+              <p>Inform suits anything you would normally see a physio for, whether that&rsquo;s rehab for an injury or injury prevention plans. It&rsquo;s a good fit if you:</p>
+              <ul>
+                <li>are recovering from a common sports or gym injury (knee, ankle, hip, hamstring, calf, shoulder, back and more)</li>
+                <li>are coming back after surgery and want structure between physio appointments</li>
+                <li>are training for a run, a season or a gym goal and want to stay out of the clinic</li>
+              </ul>
+              <!-- Teneka's wording says "online consult with the Inform Clinic"; the booking offer elsewhere is a "free chat". Confirm which. -->
+              <p>If you&rsquo;re not sure, <a href="#free-chat">book an online consult with the Inform Clinic</a> and we&rsquo;ll tell you if the app is the right fit.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">Do I still need to see my physio?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq-body">
+              <p>Inform works alongside your physio or on its own. Your physio might see you for 30 minutes a week, and Inform guides the rest of your week between those appointments. Many people use it once they&rsquo;ve been diagnosed and want a clear plan to follow from there.</p>
+            </div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FREE CHAT BOOKING ================= -->
+  <!-- inform-physio.com.au links to https://www.informapp.com.au/#free-chat: keep this id. -->
+  <section class="free-chat-section" id="free-chat" aria-labelledby="freeChatTitle">
+    <div class="wrap">
+      <span class="eyebrow reveal">Free chat</span>
+      <h2 class="reveal" data-delay="1" id="freeChatTitle">Not sure if Inform is right for you?</h2>
+      <p class="free-chat-sub reveal" data-delay="2">Book a free 10 minute chat with Teneka and we&rsquo;ll work out together whether online rehab suits your injury and goals.</p>
+      <div class="free-chat-frame">
+        <!-- Splose booking embed: supplied as-is, do not alter the iframe or the script. -->
+        <iframe id="splose-booking-2137ad34-3486-4ed5-9624-ab4302ccfc19" src='https://physio-teneka.splose.com/online-booking/2137ad34-3486-4ed5-9624-ab4302ccfc19?embedVersion=v2' title="Online booking" name="onlineBookingEmbeded" scrolling="auto" width="100%" height="700" loading="lazy" frameBorder="0" style="display:block;transition:height 0.3s ease;"></iframe>
+        <script>
+        window.addEventListener('message',function(e){if(e.origin!=='https://physio-teneka.splose.com')return;if(!e.data||!e.data.type)return;var f=document.getElementById('splose-booking-2137ad34-3486-4ed5-9624-ab4302ccfc19');if(!f||e.source!==f.contentWindow)return;if(e.data.type==='sploseIframeResize'){var h=e.data.height;if(typeof h==='number'&&isFinite(h)&&h>=0){f.style.height=h+'px';}}if(e.data.type==='sploseIframeScrollToTop'){f.scrollIntoView({behavior:'smooth',block:'start'});}if(e.data.type==='sploseBookingConfirmed'){var p=e.data.payload||{};window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'splose_booking_confirmed',booking_page_uuid:String(p.booking_page_uuid),booking_page_name:String(p.booking_page_name),service_name:String(p.service_name),location_name:String(p.location_name),service_price:Number(p.service_price)});}});
+        </script>
       </div>
     </div>
   </section>
@@ -1089,6 +1701,7 @@
         </div>
         <p class="contact-status" id="contactStatus" hidden></p>
       </form>
+
     </div>
   </section>
 
@@ -1123,6 +1736,53 @@
           e.preventDefault();
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           history.pushState(null, '', link.getAttribute('href'));
+        });
+      });
+    }());
+
+    // ============ DEEP LINK ALIGN ============
+    // A cold load of /#free-chat (linked from inform-physio.com.au) jumps
+    // before fonts and lazy media settle. Re-align once things have loaded,
+    // unless the visitor has already started scrolling themselves.
+    (function () {
+      var id = window.location.hash.slice(1);
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (!target) return;
+      var userMoved = false;
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { userMoved = true; }, { passive: true, once: true });
+      });
+      function align() { if (!userMoved) target.scrollIntoView({ block: 'start' }); }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+      window.addEventListener('load', function () { align(); setTimeout(align, 500); });
+    }());
+
+    // ============ FAQ ACCORDION ============
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.faq-btn').forEach(function (btn) {
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!panel) return;
+        btn.addEventListener('click', function () {
+          var open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+          if (open) {
+            // collapse: fix the current height, then animate to 0
+            panel.style.height = panel.scrollHeight + 'px';
+            panel.offsetHeight; // force reflow
+            panel.classList.remove('is-open');
+            panel.style.height = '0px';
+          } else {
+            panel.classList.add('is-open');
+            if (reduce) { panel.style.height = 'auto'; return; }
+            panel.style.height = panel.scrollHeight + 'px';
+          }
+        });
+        panel.addEventListener('transitionend', function (e) {
+          if (e.propertyName === 'height' && btn.getAttribute('aria-expanded') === 'true') {
+            panel.style.height = 'auto';
+          }
         });
       });
     }());

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inform checkpoint scroll</title>
+<meta name="claude:search" content="Scroll-driven prototype of a rehabilitation progress section. Five unequal stages sit in a dark band. As the viewer scrolls, a rounded progress line draws across the band and each stage lights up in a single turquoise accent as its checkpoint is reached. Dark clinical look with scanline texture. Also known as a scrollytelling timeline or sticky scroll walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Doto:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#9C9C9C;font-family:'Geist',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+.demo-pad{max-width:1060px;margin:0 auto;padding:72px 24px;font-size:14px}
+.demo-pad small{display:block;font-family:'Geist Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#444;margin-bottom:16px}
+#checkpoint{--ck-font:'Geist',-apple-system,BlinkMacSystemFont,sans-serif;--ck-font-mono:'Geist Mono','SF Mono',Menlo,monospace;--ck-font-num:'Doto','Geist Mono',monospace}
+</style></head><body>
+<div class="demo-pad" style="border-bottom:1px solid #181818"><small>Inform / Prototype</small>Scroll to move through the section. Stage names, KPIs and copy below are placeholders for layout and motion only.</div>
+<!--
+  INFORM CHECKPOINT: scroll-driven progression graphic.
+  Drop this whole file's contents into the page where the "Progression isn't a calendar" section lives.
+  Self-contained: one <style>, one <section>, one <script>. No libraries.
+  Colours, fonts and the sticky offset are CSS variables on .ck (see the top of the style block).
+  Stage content is plain HTML in the <ol class="ck-stages"> list. Edit the list, not the script.
+-->
+<style>
+/* ===== Inform checkpoint: tokens. Point these at the site's own tokens. ===== */
+.ck{
+  --ck-accent:#1CD1CE;          /* the one accent: line, lit stages, active number */
+  --ck-bg:#000;                  /* section background */
+  --ck-surface:#080808;          /* band and KPI card */
+  --ck-text:#F8F9F5;             /* headings, lit labels */
+  --ck-body:#9C9C9C;             /* body copy */
+  --ck-muted:#444;               /* unreached labels */
+  --ck-rule:#181818;
+  --ck-rule-mid:#252525;
+  --ck-font:inherit;             /* use the site's sans-serif */
+  --ck-font-mono:ui-monospace,'SF Mono',Menlo,monospace; /* band labels, eyebrow, ticker captions */
+  --ck-font-num:var(--ck-font-mono); /* big numerals (ticker, stage number) */
+  --ck-weight-heavy:700;         /* heaviest weight of the site's sans-serif: checkpoint labels */
+  --ck-top:0px;                  /* height of any fixed/sticky site header */
+  --ck-scroll:540vh;             /* total scroll distance for the whole section */
+  --ck-gutter:24px;
+  --ck-max:1060px;
+}
+@media (min-width:960px){.ck{--ck-gutter:64px}}
+
+.ck{position:relative;height:var(--ck-scroll);background:var(--ck-bg);color:var(--ck-body);font-family:var(--ck-font);font-weight:300;line-height:1.7;box-sizing:border-box}
+.ck *,.ck *::before,.ck *::after{box-sizing:border-box}
+.ck-stick{position:sticky;top:var(--ck-top);height:calc(100vh - var(--ck-top));height:calc(100svh - var(--ck-top));overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:28px 0}
+.ck-tex,.ck-grid{position:absolute;inset:0;pointer-events:none}
+.ck-tex{z-index:1;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(255,255,255,.045) 2px,rgba(255,255,255,.045) 3px)}
+.ck-grid{z-index:2;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:64px 64px}
+.ck:not([data-texture]) .ck-tex,.ck:not([data-texture]) .ck-grid{display:none}
+.ck-wrap{position:relative;z-index:5;width:100%;max-width:var(--ck-max);margin:0 auto;padding:0 var(--ck-gutter)}
+.ck-eyebrow{font-family:var(--ck-font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ck-muted);display:flex;align-items:center;gap:14px;line-height:1.4}
+.ck-eyebrow::after{content:'';flex:1;height:1px;background:var(--ck-rule)}
+.ck-head{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;margin:20px 0}
+.ck-hl{flex:1;min-width:0}
+.ck-h2{font-size:clamp(26px,3.2vw,40px);line-height:1;letter-spacing:-.03em;margin:0;font-weight:inherit}
+.ck-bold{display:block;font-weight:700;color:var(--ck-text)}
+.ck-ghost{display:block;font-weight:300;color:var(--ck-body)}
+
+/* ticker */
+.ck-ticker{display:flex;gap:28px;margin-top:28px}
+.ck:not(.ck-js) .ck-ticker,.ck:not(.ck-js) .ck-hint{display:none}
+.ck-rl{font-family:var(--ck-font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ck-muted);line-height:1.4;margin-bottom:6px}
+.ck-rv{font-family:var(--ck-font-num);font-size:34px;line-height:1;letter-spacing:.02em;color:var(--ck-text);font-variant-numeric:tabular-nums}
+.ck-rv small{font-size:16px;color:var(--ck-muted)}
+.ck-stg{color:var(--ck-accent)}
+
+/* stage content (the list is the source of truth; no-JS shows it as a plain list) */
+.ck-stages{list-style:none;margin:0;padding:0;width:min(360px,40%);flex-shrink:0}
+.ck:not(.ck-js) .ck-stages{width:100%}
+.ck:not(.ck-js) .ck-stage{margin-bottom:32px}
+.ck-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.ck-top{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+.ck-pn{grid-row:1/3;font-family:var(--ck-font-num);font-size:36px;line-height:1;color:var(--ck-accent)}
+.ck-title{margin:0;font-size:20px;line-height:1.1;letter-spacing:-.025em;font-weight:600;color:var(--ck-text)}
+.ck-sub{margin:0;font-size:20px;line-height:1.1;letter-spacing:-.025em;font-weight:300;color:var(--ck-body)}
+.ck-body{margin:0;font-size:13px;line-height:1.65;letter-spacing:-.01em;border-left:1px solid var(--ck-rule-mid);padding-left:16px}
+.ck-kpi{margin:2px 0 0;display:inline-flex;flex-direction:column;gap:6px;align-self:start;justify-self:start;background:var(--ck-surface);border:1px solid var(--ck-rule);padding:12px 16px}
+.ck-kpi b{font-family:var(--ck-font-mono);font-weight:400;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ck-muted)}
+.ck-kpi span{font-weight:600;font-size:15px;letter-spacing:-.02em;color:var(--ck-text)}
+.ck-js .ck-stages{display:grid}
+.ck-js .ck-stage{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .5s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.ck-js .ck-stage.is-active{opacity:1;transform:none}
+.ck-js .ck-stage.is-preview{opacity:.35;transform:none}
+
+/* graphic */
+.ck-track{position:relative;height:clamp(220px,34vh,290px);margin-top:8px}
+.ck-world{position:absolute;inset:0;will-change:transform}
+.ck-band{position:absolute;left:0;right:0;top:50%;height:30%;display:flex;gap:1px;background:var(--ck-rule)}
+.ck-seg{position:relative;background:var(--ck-surface);border-top:1px solid var(--ck-rule-mid);overflow:hidden;transition:border-color .3s ease}
+.ck-fill{position:absolute;inset:0;background:rgba(28,209,206,.16);transform:scaleX(0);transform-origin:left}
+.ck-lab{position:relative;display:block;padding:10px 12px;font-family:var(--ck-font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ck-muted);transition:color .3s ease;white-space:nowrap}
+.ck-lab i{font-style:normal}
+.ck-seg.is-lit{border-top-color:var(--ck-accent)}
+.ck-seg.is-lit .ck-lab{color:var(--ck-text)}
+.ck-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:3;pointer-events:none}
+.ck-ghostline{fill:none;stroke:var(--ck-rule-mid);stroke-width:1;vector-effect:non-scaling-stroke}
+.ck-draw{fill:none;stroke:var(--ck-accent);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.ck-mk{position:absolute;z-index:4;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--ck-bg);border:1px solid var(--ck-rule-mid);transition:background .25s ease,border-color .25s ease}
+.ck-mk.is-on{background:var(--ck-accent);border-color:var(--ck-accent)}
+.ck-headdot{position:absolute;z-index:5;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:var(--ck-text);opacity:0}
+.ck-cap{position:absolute;z-index:4;top:calc(80% + 12px);transform:translateX(-50%);text-align:center;font-family:var(--ck-font);font-weight:var(--ck-weight-heavy);font-size:12px;letter-spacing:-.01em;line-height:1.2;color:var(--ck-muted);white-space:nowrap;transition:color .3s ease,opacity .35s ease}
+.ck-cap.is-on{color:var(--ck-accent)}
+.ck-hint{position:absolute;z-index:5;left:0;right:0;bottom:18px;text-align:center;font-family:var(--ck-font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ck-muted);transition:opacity .3s ease}
+
+/* mobile: the graphic is wider than the screen and a camera follows the head; at the end it zooms out to fit */
+@media (max-width:760px){
+  .ck-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .ck-stages,.ck-js .ck-stages{width:100%}
+  .ck-rv{font-size:26px}
+  .ck-ticker{margin-top:16px;gap:24px}
+  .ck-pn{display:none}
+  .ck-top{grid-template-columns:1fr}
+  .ck-stage{gap:8px}
+  .ck-kpi{padding:10px 14px}
+  .ck:not(.ck-cam) .ck-lab{padding:8px 6px;font-size:9px;letter-spacing:.06em}
+  .ck:not(.ck-cam) .ck-lab i,.ck:not(.ck-cam) .ck-w{display:none}
+  .ck:not(.ck-cam) .ck-cap{font-size:11px}
+  .ck:not(.ck-cam) .ck-cap:last-of-type{transform:translateX(-100%)}
+  .ck-cam .ck-track{overflow:hidden}
+  .ck-cam .ck-world{right:auto;left:8px;width:1100px}
+  .ck-cam .ck-lab{width:max-content;will-change:transform;transition:opacity .35s ease,color .3s ease}
+  .ck-cam .ck-world.is-overview .ck-lab,.ck-cam .ck-world.is-overview .ck-cap{opacity:0}
+}
+/* reduced motion: no scroll track, everything lit and static */
+.ck.ck-static{height:auto}
+.ck.ck-static .ck-stick{position:relative;top:auto;height:auto;padding:56px 0}
+.ck.ck-static .ck-hint{display:none}
+.ck.ck-static .ck-head{flex-direction:column}
+.ck.ck-static .ck-stages{display:block;width:100%}
+.ck.ck-static .ck-stage{opacity:1;transform:none;pointer-events:auto;margin-bottom:28px}
+@media (prefers-reduced-motion:reduce){.ck *{transition:none!important;animation:none!important}}
+</style>
+
+<section class="ck" id="checkpoint" aria-label="Recovery progression, five checkpoints" data-texture data-start-y="236">
+  <div class="ck-stick">
+    <div class="ck-tex"></div><div class="ck-grid"></div>
+    <div class="ck-wrap">
+      <div class="ck-eyebrow">Progression</div>
+      <div class="ck-head">
+        <div class="ck-hl">
+          <h2 class="ck-h2"><span class="ck-bold">Progression isn't a calendar.</span><span class="ck-ghost">It's a checkpoint.</span></h2>
+          <div class="ck-ticker" aria-hidden="true">
+            <div><div class="ck-rl">Stage</div><div class="ck-rv ck-stg">00<small> / 05</small></div></div>
+            <div><div class="ck-rl">Progress</div><div class="ck-rv ck-pct">000<small>%</small></div></div>
+          </div>
+        </div>
+
+        <!-- STAGES. One <li> per stage, in order.
+             data-name   : label inside the band
+             data-weight : relative width of the stage (any numbers; they are normalised). Longer stage = bigger number.
+             data-line   : the progress line through this stage as "x:y" pairs. x is 0 to 1 across the stage and the last pair must be x=1
+                           (that point is the checkpoint). y is 0 (top) to 300 (bottom) in the graphic's own space.
+             Replace the placeholder copy with the live copy from the existing five boxes. -->
+        <ol class="ck-stages">
+          <li class="ck-stage" data-name="Protect" data-weight="14" data-line="0.429:224,0.714:240,1:204">
+            <div class="ck-top"><span class="ck-pn" aria-hidden="true">01</span><div><h3 class="ck-title">Protect.</h3><p class="ck-sub">Settle the injury first.</p></div></div>
+            <p class="ck-body">Placeholder copy. Calm the tissue, manage load and protect the repair. You stay here until the criteria are met, however long that takes.</p>
+            <p class="ck-kpi"><b>Checkpoint KPI</b><span>Resting pain at 3/10 or below</span></p>
+          </li>
+          <li class="ck-stage" data-name="Restore" data-weight="18" data-line="0.333:180,0.556:196,0.778:162,1:144">
+            <div class="ck-top"><span class="ck-pn" aria-hidden="true">02</span><div><h3 class="ck-title">Restore.</h3><p class="ck-sub">Range and control come back.</p></div></div>
+            <p class="ck-body">Placeholder copy. Rebuild movement quality before adding load. Each exercise has a purpose and a pass mark.</p>
+            <p class="ck-kpi"><b>Checkpoint KPI</b><span>Range within 90% of the unaffected side</span></p>
+          </li>
+          <li class="ck-stage" data-name="Load" data-weight="30" data-line="0.2:152,0.333:120,0.5:132,0.667:102,0.833:112,1:88">
+            <div class="ck-top"><span class="ck-pn" aria-hidden="true">03</span><div><h3 class="ck-title">Load.</h3><p class="ck-sub">The longest stage, by design.</p></div></div>
+            <p class="ck-body">Placeholder copy. Strength is where most reinjuries are decided, so this stage takes the time it takes and no more.</p>
+            <p class="ck-kpi"><b>Checkpoint KPI</b><span>Strength at 85% of the unaffected side</span></p>
+          </li>
+          <li class="ck-stage" data-name="Run" data-weight="22" data-line="0.273:94,0.455:66,0.636:74,1:54">
+            <div class="ck-top"><span class="ck-pn" aria-hidden="true">04</span><div><h3 class="ck-title">Run.</h3><p class="ck-sub">Speed and impact return.</p></div></div>
+            <p class="ck-body">Placeholder copy. Running and jumping come back in measured steps, tested against objective numbers, not how it feels that week.</p>
+            <p class="ck-kpi"><b>Checkpoint KPI</b><span>Hop test symmetry at 90% or above</span></p>
+          </li>
+          <li class="ck-stage" data-name="Return" data-weight="16" data-line="0.375:46,0.625:52,1:32">
+            <div class="ck-top"><span class="ck-pn" aria-hidden="true">05</span><div><h3 class="ck-title">Return.</h3><p class="ck-sub">Back to performance, tested.</p></div></div>
+            <p class="ck-body">Placeholder copy. Sport-specific testing signs you off. You return because you passed, not because the calendar said so.</p>
+            <p class="ck-kpi"><b>Checkpoint KPI</b><span>Sport-specific testing passed</span></p>
+          </li>
+        </ol>
+      </div>
+      <!-- the band, line, markers and checkpoint labels are built here by the script -->
+    </div>
+    <div class="ck-hint">Scroll to begin</div>
+  </div>
+</section>
+
+<script>
+(function(){
+  function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+  function pad(n,w){n=String(n);while(n.length<w)n='0'+n;return n}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  function init(root){
+    var stages=[].slice.call(root.querySelectorAll('.ck-stage'));
+    if(!stages.length)return;
+    var n=stages.length;
+    var mq=window.matchMedia('(max-width:760px)');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stick=root.querySelector('.ck-stick');
+    var wrap=root.querySelector('.ck-wrap');
+    var W=1100; /* mobile graphic width in px */
+    var RADIUS=8; /* corner rounding, in the 1000 x 300 line space */
+
+    /* stage widths, normalised to percentages, and the boundaries between them */
+    var wts=stages.map(function(s){return parseFloat(s.getAttribute('data-weight'))||1});
+    var sum=wts.reduce(function(a,b){return a+b},0);
+    var pc=wts.map(function(w){return w/sum*100});
+    var bounds=[0];
+    pc.forEach(function(w,i){bounds.push(bounds[i]+w)});
+    bounds[n]=100;
+
+    /* the raw line: a start point, then each stage's waypoints, the last one sitting on the checkpoint */
+    var startY=parseFloat(root.getAttribute('data-start-y'))||236;
+    var RAW=[[0,startY]];
+    stages.forEach(function(s,i){
+      var spec=(s.getAttribute('data-line')||'1:'+startY).split(',');
+      spec.forEach(function(pair){
+        var a=pair.split(':');
+        RAW.push([(bounds[i]+parseFloat(a[0])*pc[i])*10,parseFloat(a[1])]);
+      });
+    });
+
+    /* build the graphic */
+    var segHtml='',capHtml='',mkHtml='';
+    stages.forEach(function(s,i){
+      segHtml+='<div class="ck-seg" style="flex:'+pc[i]+'"><div class="ck-fill"></div><span class="ck-lab">'+pad(i+1,2)+' <i>'+esc(s.getAttribute('data-name')||'')+'</i></span></div>';
+      mkHtml+='<i class="ck-mk" style="left:'+bounds[i+1]+'%;top:50%"></i>';
+      capHtml+='<span class="ck-cap" style="left:'+bounds[i+1]+'%"><span class="ck-w">'+esc(root.getAttribute('data-checkpoint-label')||'Checkpoint')+' </span>'+pad(i+1,2)+'</span>';
+    });
+    var track=document.createElement('div');
+    track.className='ck-track';
+    track.setAttribute('aria-hidden','true');
+    track.innerHTML='<div class="ck-world"><div class="ck-band">'+segHtml+'</div><svg class="ck-svg" viewBox="0 0 1000 300" preserveAspectRatio="none"><path class="ck-ghostline"></path><path class="ck-draw"></path></svg>'+mkHtml+capHtml+'<i class="ck-headdot"></i></div>';
+    wrap.appendChild(track);
+
+    var world=track.querySelector('.ck-world');
+    var path=track.querySelector('.ck-draw');
+    var ghost=track.querySelector('.ck-ghostline');
+    var segs=[].slice.call(track.querySelectorAll('.ck-seg'));
+    var fills=segs.map(function(s){return s.querySelector('.ck-fill')});
+    var labs=segs.map(function(s){return s.querySelector('.ck-lab')});
+    var marks=[].slice.call(track.querySelectorAll('.ck-mk'));
+    var caps=[].slice.call(track.querySelectorAll('.ck-cap'));
+    var head=track.querySelector('.ck-headdot');
+    var stg=root.querySelector('.ck-stg');
+    var pct=root.querySelector('.ck-pct');
+    var hint=root.querySelector('.ck-hint');
+    root.classList.add('ck-js');
+
+    /* round each corner of the raw line with a small curve, then sample it densely, so the drawn line, the head and the checkpoint markers all use the same points */
+    var PTS=[RAW[0]];
+    (function(){
+      var i,k;
+      for(i=1;i<RAW.length-1;i++){
+        var P=RAW[i],A=RAW[i-1],B=RAW[i+1];
+        var d1=Math.hypot(A[0]-P[0],A[1]-P[1]),d2=Math.hypot(B[0]-P[0],B[1]-P[1]);
+        var rr=Math.min(RADIUS,d1/2,d2/2);
+        var x1=P[0]+(A[0]-P[0])/d1*rr,y1=P[1]+(A[1]-P[1])/d1*rr;
+        var x2=P[0]+(B[0]-P[0])/d2*rr,y2=P[1]+(B[1]-P[1])/d2*rr;
+        for(k=0;k<=8;k++){
+          var u=k/8,a=(1-u)*(1-u),b=2*u*(1-u),c=u*u;
+          PTS.push([a*x1+b*P[0]+c*x2,a*y1+b*P[1]+c*y2]);
+        }
+      }
+      PTS.push(RAW[RAW.length-1]);
+      var d='M'+PTS.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' L');
+      path.setAttribute('d',d);
+      ghost.setAttribute('d',d);
+      marks.forEach(function(m,j){
+        var bx=bounds[j+1]*10;
+        for(var q=1;q<PTS.length;q++){
+          if(PTS[q][0]>=bx){
+            var q0=PTS[q-1],q1=PTS[q],f=(bx-q0[0])/((q1[0]-q0[0])||1);
+            m.style.top=((q0[1]+(q1[1]-q0[1])*f)/300*100)+'%';
+            break;
+          }
+        }
+      });
+    })();
+
+    /* where is the head at progress f (0 to 1)? The stroke is non-scaling, so dash lengths are in screen pixels: measure in screen space. */
+    function locate(f,sx,sy){
+      var seg=[],tot=0,i,dx,dy,l;
+      for(i=1;i<PTS.length;i++){dx=(PTS[i][0]-PTS[i-1][0])*sx;dy=(PTS[i][1]-PTS[i-1][1])*sy;l=Math.sqrt(dx*dx+dy*dy);seg.push(l);tot+=l}
+      var target=f*tot,acc=0;
+      for(i=0;i<seg.length;i++){
+        if(acc+seg[i]>=target||i===seg.length-1){
+          var u=seg[i]?clamp((target-acc)/seg[i],0,1):0;
+          return{x:PTS[i][0]+(PTS[i+1][0]-PTS[i][0])*u,y:PTS[i][1]+(PTS[i+1][1]-PTS[i][1])*u,len:target,tot:tot};
+        }
+        acc+=seg[i];
+      }
+    }
+
+    function isCam(){return mq.matches&&!reduce}
+    function camWidth(p){
+      if(!root.classList.contains('ck-cam'))return;
+      var vw=track.clientWidth-16;
+      var t=clamp((p-0.9)/0.1,0,1);
+      var e=1-Math.pow(1-t,3);
+      world.style.width=(W+(vw-W)*e)+'px';
+    }
+    function camera(p,xp){
+      if(!root.classList.contains('ck-cam')){
+        labs.forEach(function(l){l.style.transform=''});
+        world.style.transform='';world.style.width='';world.classList.remove('is-overview');
+        return;
+      }
+      var vw=track.clientWidth-16;
+      var t=clamp((p-0.9)/0.1,0,1);
+      var w=world.offsetWidth;
+      var tx=clamp(xp/100*w-0.35*vw,0,Math.max(0,w-vw));
+      world.style.transform='translateX('+(-tx)+'px)';
+      /* keep each stage name pinned inside its segment while that segment is on screen */
+      segs.forEach(function(sg,i){
+        var l=labs[i],left=bounds[i]/100*w,sw=(bounds[i+1]-bounds[i])/100*w;
+        l.style.transform='translateX('+clamp(tx-left,0,Math.max(0,sw-l.offsetWidth))+'px)';
+      });
+      world.classList.toggle('is-overview',t>0.35);
+    }
+
+    var lastP=0;
+    function render(p){
+      lastP=p;
+      camWidth(p);
+      var pt=locate(p,world.offsetWidth/1000,world.offsetHeight/300);
+      path.style.strokeDasharray=pt.tot;
+      path.style.strokeDashoffset=pt.tot-pt.len;
+      var xp=pt.x/10;
+      head.style.left=xp+'%';
+      head.style.top=(pt.y/300*100)+'%';
+      head.style.opacity=p>0?1:0;
+      camera(p,xp);
+      var active=-1;
+      segs.forEach(function(s,i){
+        var f=p<=0?0:clamp((xp-bounds[i])/(bounds[i+1]-bounds[i]),0,1);
+        fills[i].style.transform='scaleX('+f+')';
+        s.classList.toggle('is-lit',f>0);
+        if(f>0)active=i;
+      });
+      marks.forEach(function(m,i){
+        var on=p>0&&xp>=bounds[i+1]-0.01;
+        m.classList.toggle('is-on',on);
+        caps[i].classList.toggle('is-on',on);
+      });
+      stages.forEach(function(s,i){
+        s.classList.toggle('is-active',i===active);
+        s.classList.toggle('is-preview',active<0&&i===0);
+      });
+      if(pct)pct.innerHTML=pad(Math.round(p*100),3)+'<small>%</small>';
+      if(stg)stg.innerHTML=pad(active+1,2)+'<small> / '+pad(n,2)+'</small>';
+      if(hint)hint.style.opacity=p>0.01?0:1;
+    }
+
+    if(reduce){
+      root.classList.add('ck-static');
+      render(1);
+      return;
+    }
+
+    var ticking=false;
+    function update(){
+      ticking=false;
+      var r=root.getBoundingClientRect();
+      var offset=parseFloat(window.getComputedStyle(stick).top)||0;
+      var total=root.offsetHeight-stick.offsetHeight;
+      var raw=total>0?clamp((offset-r.top)/total,0,1):0;
+      render(clamp((raw-0.04)/0.9,0,1));
+    }
+    function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+    function setMode(){root.classList.toggle('ck-cam',isCam())}
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',function(){setMode();onScroll()});
+    setMode();
+    render(0);
+    update();
+  }
+
+  var roots=document.querySelectorAll('.ck');
+  for(var i=0;i<roots.length;i++)init(roots[i]);
+})();
+</script>
+
+<div class="demo-pad" style="border-top:1px solid #181818;padding-bottom:120px"><small>Next section</small>The page continues here. Scrolling back up replays the line in reverse.</div>
+</body></html>
