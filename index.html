@@ -127,6 +127,10 @@
       align-items: center;
       gap: 12px;
     }
+    @media (max-width: 760px) {
+      .cta-pair { flex-direction: column; }
+      .cta-pair .btn { min-width: 230px; }
+    }
 
     /* Small text link with arrow, matches the pricing-note link style */
     .text-link {
@@ -1223,6 +1227,16 @@
   .ck-lead{margin:18px 0 0;max-width:520px;font-size:15px;line-height:1.7;color:var(--ck-body)}
   .ck-sub:empty,.ck-body:empty{display:none}
   .ck .eyebrow{margin-bottom:4px}
+  /* Phones: the panel takes its natural height and is pinned by its BOTTOM edge
+     (see the "CHECKPOINT: PHONE PIN" script, which sets top = viewport - panel).
+     The heading and lead scroll out of view; the steps and graphic stay locked
+     together at the bottom of the screen. Works on short in-app browsers too. */
+  @media (max-width:760px){
+    .ck{margin-top:56px} /* breathing room after the feature rows */
+    .ck:not(.ck-static) .ck-stick{height:auto;justify-content:flex-start;padding:14px 0 24px}
+    .ck-head{margin:16px 0 8px;gap:16px}
+    .ck-hint{bottom:8px}
+  }
   </style>
   
   <section class="ck" id="standard" aria-label="Recovery progression, five checkpoints" data-start-y="236">
@@ -1738,6 +1752,29 @@
           history.pushState(null, '', link.getAttribute('href'));
         });
       });
+    }());
+
+    // ============ CHECKPOINT: PHONE PIN ============
+    // On phones the checkpoint panel can be taller than the screen. Pin it by
+    // its bottom edge: a sticky top of (viewport height - panel height) lets the
+    // heading scroll off while the steps and graphic stay locked on screen.
+    // The component reads this computed top for its progress maths.
+    (function () {
+      var ck = document.querySelector('.ck');
+      if (!ck) return;
+      var stick = ck.querySelector('.ck-stick');
+      var mq = window.matchMedia('(max-width:760px)');
+      var NAV = 73;
+      function pin() {
+        if (!mq.matches || ck.classList.contains('ck-static')) { stick.style.top = ''; return; }
+        var t = Math.min(NAV, window.innerHeight - stick.offsetHeight);
+        stick.style.top = t + 'px';
+        window.dispatchEvent(new Event('scroll'));
+      }
+      pin();
+      window.addEventListener('resize', pin);
+      window.addEventListener('load', pin);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(pin);
     }());
 
     // ============ DEEP LINK ALIGN ============
