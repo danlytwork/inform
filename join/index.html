@@ -28,17 +28,13 @@ footer{font-size:13px} footer a{color:var(--muted)}
   <h1>Injured or not, keep training.</h1>
   <p>Get regular email updates from Inform: notes from physiotherapist Teneka Araya on training and rehab, and what's new in the app.</p>
   <div class="signup">
-    <!-- BEEHIIV FORM: replace the link below with the inline form's embed <script> from beehiiv (Subscribers > Subscribe forms > Get embed code). -->
-    <a class="btn" id="join" href="https://inform-app.beehiiv.com/subscribe">Sign me up</a>
+    <!-- beehiiv inline subscribe form ("Website /join") -->
+    <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="ac78a4ef-1929-4325-8410-62cda35e337e"></script>
+    <noscript><a class="btn" href="https://inform-app.beehiiv.com/subscribe">Sign me up</a></noscript>
     <small>We'll email you a link to confirm. Unsubscribe any time.</small>
   </div>
 </main>
 <footer><a href="/">informapp.com.au</a></footer>
-<script>
-  // Carry QR tracking tags (utm_*) through to the beehiiv sign-up page.
-  var b = document.getElementById('join');
-  if (b && location.search) b.href += location.search;
-</script>
 <!-- BEEHIIV ATTRIBUTION: paste the attribution tracking script here once the form is embedded. -->
 </body>
 </html>
