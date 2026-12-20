@@ -80,6 +80,7 @@
       border-radius: 999px;
       padding: 7px 16px;
     }
+    .eyebrow--blue { background: var(--blue); border-color: var(--blue); color: #fff; }
 
     .section-title {
       font-size: clamp(26px, 3.6vw, 42px);
@@ -552,12 +553,23 @@
     }
     /* Logos stay in full colour on light chips so dark crests stay readable. Each image is scaled
        to fit its chip (object-fit: contain, auto width/height), so nothing is cropped or squashed. */
-    .logos-row { gap: 14px; }
+    /* Logo grids: 3 across at most, 2 on phones. */
+    .logos-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (max-width: 560px) {
+      .logos-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     .logo-chip {
       background: var(--card);
       border: 1px solid var(--rule-mid);
       border-radius: 16px;
-      width: 180px;
+      width: 100%;
       height: 112px;
       padding: 20px 22px;
       display: flex;
@@ -924,7 +936,7 @@
       }
       .triptych-grid::-webkit-scrollbar { display: none; }
       .triptych-grid img { scroll-snap-align: start; }
-      .logo-chip { width: calc(50% - 7px); max-width: 160px; height: 104px; }
+      .logo-chip { height: 104px; }
     }
 
     @media (max-width: 520px) {
@@ -1283,7 +1295,7 @@
   <section class="hero" id="top">
     <img class="hero-bg" src="/assets/runners/hero.webp" alt="" loading="eager" style="object-position: 60% 42%;">
     <div class="wrap">
-      <span class="eyebrow reveal visible">Rehab for runners</span>
+      <span class="eyebrow eyebrow--blue reveal visible">Rehab for runners</span>
       <h1 class="reveal visible" data-delay="1">Get back to running. <span style="white-space:nowrap">Stay running.</span><span class="ghost-line">1:1 with a physio.</span></h1>
       <p class="hero-sub reveal visible" data-delay="2">Rehab and strength programs built around your injury, your training and your next race. Programmed and coached by Teneka, physio and runner.</p>
     </div>
@@ -1296,7 +1308,6 @@
            clicking play starts the Vimeo player through its postMessage API. -->
       <div class="video-frame reveal visible" data-delay="3" id="vslFrame">
         <iframe id="vslVideo" src="https://player.vimeo.com/video/1256113296?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;playsinline=1" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Inform Runners VSL v2 web"></iframe>
-        <div class="video-caption">RUN YOUR NEXT RACE.<br>WITHOUT THE NIGGLE.</div>
         <button class="play-btn" aria-label="Play video" id="vslPlayBtn">
           <svg width="20" height="22" viewBox="0 0 20 22" fill="none"><path d="M19 9.26795C20.3333 10.0378 20.3333 11.9622 19 12.7321L3.25 21.8253C1.91667 22.5951 0.25 21.633 0.25 20.0933L0.25 1.90673C0.25 0.367027 1.91667 -0.595088 3.25 0.174761L19 9.26795Z" fill="white"/></svg>
         </button>
@@ -1479,11 +1490,11 @@
         </div>
         <div class="logos-label" style="margin-top:40px;">Training for one of these?</div>
         <div class="logos-row">
-          <div class="logo-chip" style="width:230px;"><img src="/assets/runners/logos/perth-running-festival.png" alt="Perth Running Festival" loading="lazy"></div>
+          <div class="logo-chip"><img src="/assets/runners/logos/perth-running-festival.png" alt="Perth Running Festival" loading="lazy"></div>
           <div class="logo-chip"><img src="/assets/runners/logos/freo-running-festival.png" alt="Fremantle Running Festival (Freo Half Marathon)" loading="lazy" style="max-height:84px;"></div>
           <div class="logo-chip"><img src="/assets/runners/logos/hbf-run-for-a-reason.png" alt="HBF Run for a Reason" loading="lazy"></div>
           <div class="logo-chip"><img src="/assets/runners/logos/melbourne-marathon-white.png" alt="Nike Melbourne Marathon Festival" loading="lazy"></div>
-          <div class="logo-chip" style="width:230px;"><img src="/assets/runners/logos/world-marathon-majors-white.png" alt="Abbott World Marathon Majors" loading="lazy"></div>
+          <div class="logo-chip"><img src="/assets/runners/logos/world-marathon-majors-white.png" alt="Abbott World Marathon Majors" loading="lazy"></div>
           <div class="logo-chip"><img src="/assets/runners/logos/ironman-70-3-white.png" alt="IRONMAN 70.3" loading="lazy" style="max-height:72px;"></div>
         </div>
       </div>
