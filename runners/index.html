@@ -25,7 +25,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Doto:wght@400;700&display=swap" rel="stylesheet">
 
-  <!-- TRACKING: drop the Google Analytics and Meta Pixel snippets here when ready -->
+  <!-- Meta Pixel Code (Inform Website, 1185653550881494) -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1185653550881494');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1185653550881494&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+  <script>
+    // Safe wrapper: tracking must never break the page (ad blockers remove fbq).
+    window.informTrack = function (name, params) {
+      try { if (window.fbq) window.fbq('track', name, params || {}); } catch (e) {}
+    };
+    window.INFORM_PLAN_PRICES = { weekly: 49, monthly: 149, three_month: 499, bi_year: 976 };
+  </script>
+  <!-- TRACKING: Google Analytics can go here too -->
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1898,6 +1922,7 @@
       });
       video.addEventListener('load', function () { send('addEventListener', 'finish'); });
       playBtn.addEventListener('click', function () {
+        window.informTrack('ViewContent', { content_name: 'Runners VSL', content_category: 'runners' });
         send('play');
         frame.classList.add('playing');
       });
@@ -2062,6 +2087,10 @@
         lastFocusedEl = document.activeElement;
         overlay.classList.add('is-open');
         overlay.setAttribute('aria-hidden', 'false');
+        window.informTrack('InitiateCheckout', {
+          content_name: 'Runners program', content_category: 'runners', content_ids: [OFFER.plan],
+          value: (window.INFORM_PLAN_PRICES || {})[OFFER.plan] || 0, currency: 'AUD'
+        });
         document.body.style.overflow = 'hidden';
         setTimeout(function () { emailInput.focus(); }, 30);
       }
@@ -2125,7 +2154,19 @@
               confirmPayBtn.textContent = 'Continue to payment';
               return;
             }
-            window.location.href = checkoutUrl;
+            var planValue = (window.INFORM_PLAN_PRICES || {})[OFFER.plan] || 0;
+            window.informTrack('AddPaymentInfo', {
+              content_name: 'Runners program', content_category: 'runners', content_ids: [OFFER.plan],
+              value: planValue, currency: 'AUD'
+            });
+            // Remember what was bought so the shared "You're subscribed" page can send the Purchase.
+            try {
+              localStorage.setItem('inform_checkout', JSON.stringify({
+                plan: OFFER.plan, value: planValue, source: 'runners', at: Date.now()
+              }));
+            } catch (e) {}
+            // Give the pixel a moment to send before leaving for Stripe.
+            setTimeout(function () { window.location.href = checkoutUrl; }, 300);
           })
           .catch(function () {
             showError(confirmErrorEl, 'Network error. Please check your connection and try again.');
@@ -2228,7 +2269,11 @@
           body: new FormData(form)
         })
           .then(function (res) {
-            if (res.ok) { form.reset(); setStatus('Thanks. We\'ll be in touch shortly.', 'is-success'); }
+            if (res.ok) {
+              form.reset();
+              setStatus('Thanks. We\'ll be in touch shortly.', 'is-success');
+              window.informTrack('Lead', { content_name: 'Runners contact form', content_category: 'runners' });
+            }
             else { setStatus('Something went wrong. Please try again.', 'is-error'); }
           })
           .catch(function () { setStatus('Network error. Please check your connection and try again.', 'is-error'); })

@@ -146,6 +146,23 @@
       .header-logo { width: 120px; }
     }
   </style>
+  <!-- Meta Pixel Code (Inform Website, 1185653550881494) -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1185653550881494');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1185653550881494&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -195,6 +212,28 @@
 
       function show(html) { bodyEl.innerHTML = html; }
 
+      // Meta Pixel Purchase: once per checkout session, only after the backend confirms the plan is active.
+      // The plan and value come from the page that started checkout (the runners page saves them).
+      function trackPurchase() {
+        try {
+          if (!window.fbq || !sessionId) return;
+          var doneKey = 'inform_purchase_tracked_' + sessionId;
+          if (localStorage.getItem(doneKey)) return;
+          var info = {};
+          try { info = JSON.parse(localStorage.getItem('inform_checkout') || '{}') || {}; } catch (e) {}
+          var fresh = info.at && (Date.now() - info.at) < 24 * 60 * 60 * 1000;
+          window.fbq('track', 'Purchase', {
+            value: fresh ? (info.value || 0) : 0,
+            currency: 'AUD',
+            content_ids: fresh && info.plan ? [info.plan] : [],
+            content_category: fresh && info.source ? info.source : 'website',
+            content_type: 'product'
+          }, { eventID: sessionId });
+          localStorage.setItem(doneKey, '1');
+          localStorage.removeItem('inform_checkout');
+        } catch (e) {}
+      }
+
       if (!sessionId) {
         show(CLAIM_COPY);
         return;
@@ -217,6 +256,7 @@
             return;
           }
           show(data.accountCreated ? CLAIM_COPY : SIGN_IN_COPY);
+          trackPurchase();
         })
         .catch(function () {
           show(PENDING_COPY);
