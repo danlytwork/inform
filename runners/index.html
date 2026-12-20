@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rehab for runners | Inform</title>
+  <meta name="description" content="Physio-led rehab and strength programs for runners. Built around your injury, your training and your next race. Work 1:1 with physio and runner Teneka Araya. Only 20 spots.">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://www.informapp.com.au/runners">
+  <meta property="og:title"       content="Get back to running. 1:1 with a physio.">
+  <meta property="og:description" content="Rehab and strength built around your injury, your training and your next race. Only 20 spots.">
+  <meta property="og:image"       content="https://www.informapp.com.au/assets/off-season/og-image.jpg">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Get back to running. 1:1 with a physio.">
+  <meta name="twitter:description" content="Rehab and strength built around your injury, your training and your next race. Only 20 spots.">
+  <meta name="twitter:image"       content="https://www.informapp.com.au/assets/off-season/og-image.jpg">
+
+  <link rel="canonical" href="https://www.informapp.com.au/runners">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Doto:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- TRACKING: drop the Google Analytics and Meta Pixel snippets here when ready -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #000000;
+      --card:     #0A0A0A;
+      --card-2:   #101010;
+      --white:    #F8F9F5;
+      --muted:    #9C9C9C;
+      --label:    #5A5A5A;
+      --rule:     #1D1D1D;
+      --rule-mid: #2A2A2A;
+      --green:    #47D386;
+      --red:      #E85028;
+      --blue:     #205BFF;
+    }
+
+    html { scroll-behavior: auto; }
+    section[id] { scroll-margin-top: 80px; }
+    [hidden] { display: none !important; }
+
+    body {
+      background: var(--ink);
+      color: var(--white);
+      overflow-x: hidden;
+      font-family: 'Geist', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 64px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--rule-mid);
+      border-radius: 999px;
+      padding: 7px 16px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3.6vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin-top: 18px;
+    }
+    .ghost-line { color: var(--muted); font-weight: 300; display: block; }
+    .section-sub {
+      font-weight: 300;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 18px auto 0;
+    }
+    .center { text-align: center; }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Geist', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { background: var(--blue); color: #ffffff; transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled, .btn.is-disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn--blue { background: var(--blue); color: #fff; }
+    .btn--blue:hover { background: var(--ink); color: #fff; }
+    .btn--sm { font-size: 12px; font-weight: 500; padding: 9px 20px; }
+
+    /* ================= REVEAL ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal[data-delay="1"] { transition-delay: 0.08s; }
+    .reveal[data-delay="2"] { transition-delay: 0.16s; }
+    .reveal[data-delay="3"] { transition-delay: 0.24s; }
+    .reveal[data-delay="4"] { transition-delay: 0.32s; }
+    .reveal[data-delay="5"] { transition-delay: 0.40s; }
+    .reveal[data-delay="6"] { transition-delay: 0.48s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .word { color: var(--white) !important; }
+    }
+
+    /* ================= NAV (stripped back) ================= */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px clamp(20px, 5vw, 48px);
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-logo { width: 100px; flex-shrink: 0; }
+    .nav-logo svg { width: 100%; height: auto; display: block; }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-spots {
+      font-family: 'Geist Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    body.is-full .nav-dot { background: var(--red); animation: none; }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      min-height: 85vh;
+      min-height: 85svh;
+      display: flex;
+      align-items: center;
+      padding: 110px 0 60px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero .wrap { width: 100%; }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 900px 500px at 50% 0%, rgba(255,255,255,0.06), transparent 70%),
+        linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.78) 65%, #000 100%);
+      z-index: 1;
+    }
+    .hero .wrap { position: relative; z-index: 2; }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      max-width: 860px;
+      margin: 20px auto 0;
+    }
+    .hero h1 .ghost-line { font-weight: 300; font-size: 0.6em; letter-spacing: -0.025em; margin-top: 10px; }
+    .hero-sub {
+      font-weight: 300;
+      font-size: clamp(15px, 1.6vw, 17px);
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.6;
+      margin: 22px auto 0;
+    }
+
+    /* scarcity pill */
+    .scarcity {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--white);
+      background: var(--card);
+      border: 1px solid var(--rule-mid);
+      border-radius: 999px;
+      padding: 8px 16px;
+    }
+    .scarcity .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(71,211,134,0.6);
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+    .scarcity .sep { color: var(--label); }
+    .scarcity .muted { color: var(--muted); }
+    body.is-closed .scarcity .dot { background: var(--red); animation: none; }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(71,211,134,0.55); }
+      70%  { box-shadow: 0 0 0 9px rgba(71,211,134,0); }
+      100% { box-shadow: 0 0 0 0 rgba(71,211,134,0); }
+    }
+
+    /* ================= VSL ================= */
+    .video-section { padding: 8px 0 clamp(40px, 6vw, 70px); }
+    .video-frame {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      background: #111;
+    }
+    .video-frame iframe {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      border: 0;
+      display: block;
+    }
+    .video-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.65) 100%);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .video-frame.playing::after { opacity: 0; }
+    .video-caption {
+      position: absolute;
+      left: clamp(20px, 4vw, 44px);
+      bottom: clamp(20px, 4vw, 40px);
+      z-index: 2;
+      font-size: clamp(22px, 3.4vw, 38px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .play-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      width: 76px; height: 76px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), background 0.25s ease, opacity 0.25s ease;
+    }
+    .play-btn:hover { transform: translate(-50%, -50%) scale(1.1); background: var(--blue); border-color: var(--blue); }
+    .play-btn svg { margin-left: 4px; }
+    .video-frame.playing .video-caption,
+    .video-frame.playing .play-btn { opacity: 0; pointer-events: none; }
+    .video-cta { text-align: center; margin-top: 28px; }
+
+    /* ================= SCROLL-SCRUB STAT ================= */
+    .stat-section { padding: clamp(40px, 8vw, 90px) 0; text-align: center; }
+    .stat-headline {
+      font-size: clamp(24px, 3.6vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .word { color: #333333; transition: color 0.2s ease; }
+    .word.lit { color: var(--white); }
+
+    /* ================= PHOTO BAND ================= */
+    .photo-band { padding: 0 0 clamp(40px, 6vw, 70px); }
+    .photo-band img {
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      object-fit: cover;
+      object-position: center 55%;
+      border-radius: 24px;
+    }
+
+    /* ================= WHO IT'S FOR ================= */
+    .who-section { padding: clamp(50px, 8vw, 100px) 0; }
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(32px, 6vw, 90px);
+      align-items: center;
+    }
+    .who-list {
+      list-style: none;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .who-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--rule-mid);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 15px;
+      line-height: 1.5;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .who-list li:hover { border-color: #3a3a3a; transform: translateX(4px); }
+    .who-list .who-num {
+      font-family: 'Doto', monospace;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--green);
+      line-height: 1.1;
+      flex-shrink: 0;
+      width: 28px;
+    }
+    .who-list strong { font-weight: 600; display: block; }
+    .who-list span.desc { font-weight: 300; color: var(--muted); font-size: 14px; }
+    .who-media img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    /* ================= FEATURE ROWS ================= */
+    .features-intro { padding-top: clamp(50px, 8vw, 90px); }
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 6vw, 90px);
+      align-items: center;
+      padding: clamp(50px, 8vw, 90px) 0;
+    }
+    .feature-row.flip .feature-copy { order: 2; }
+    .feature-row.flip .feature-media { order: 1; }
+    .feature-copy h3 {
+      font-size: clamp(22px, 2.8vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 16px 0 14px;
+    }
+    .feature-copy .ghost-line {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .feature-copy p {
+      font-weight: 300;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 440px;
+    }
+    .feature-media { display: flex; justify-content: center; }
+    /* App screenshots are 1938x2460 transparent mockups. Width drives the size, height follows
+       the native ratio, so they are never cropped or stretched. */
+    .feature-media img {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      aspect-ratio: 1938 / 2460;
+      object-fit: contain;
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+    }
+    .feature-row.flip .physio-media { order: 1; }
+    /* Angled phone mockups: wider, native ratio, never cropped. */
+    .feature-media.mockup img { width: 75%; max-width: 520px; aspect-ratio: 1300 / 1004; }
+    @media (min-width: 901px) {
+      .feature-media.mockup img { width: 96%; max-width: none; }
+    }
+    .feature-row .physio-body { margin-top: 0; }
+    .feature-row .physio-body p { max-width: 440px; }
+    .feature-row .physio-media img { border-radius: 20px; }
+    .feature-row.no-media { grid-template-columns: 1fr; text-align: center; }
+    .feature-row.no-media .feature-copy p { margin: 0 auto; }
+    .feature-media:hover img { transform: translateY(-6px); }
+
+    /* ================= CARD GRID (inclusions / steps) ================= */
+    .grid-section { padding: clamp(60px, 9vw, 110px) 0; text-align: center; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 48px;
+      text-align: left;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--rule-mid);
+      border-radius: 18px;
+      padding: 24px 22px 26px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #3a3a3a; }
+    .card-num {
+      font-family: 'Doto', monospace;
+      font-weight: 700;
+      font-size: 30px;
+      color: var(--rule-mid);
+      line-height: 1;
+      margin-bottom: 18px;
+      transition: color 0.2s ease;
+    }
+    .card:hover .card-num { color: var(--green); }
+    .card-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ================= TRIPTYCH ================= */
+    .triptych { padding: 0 0 clamp(40px, 6vw, 70px); }
+    .triptych-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .triptych-grid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    /* ================= TENEKA ================= */
+    .physio-section { padding: clamp(60px, 9vw, 110px) 0; }
+    .physio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 6vw, 90px);
+      align-items: center;
+    }
+    .physio-body {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .physio-body p {
+      font-weight: 300;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .physio-body p.strong { color: var(--white); font-weight: 400; }
+    .physio-media { position: relative; }
+    .physio-media img { width: 100%; height: auto; border-radius: 16px; }
+    .physio-tag {
+      position: absolute;
+      left: 16px; bottom: 16px;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+    .physio-tag strong { display: block; font-size: 15px; font-weight: 600; }
+    .physio-tag span { font-size: 12.5px; font-weight: 300; color: var(--muted); }
+
+    .logos {
+      margin-top: 0;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+    .logos-label {
+      font-family: 'Geist Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--label);
+    }
+    .logos-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(28px, 6vw, 72px);
+      margin-top: 26px;
+    }
+    /* Logos stay in full colour on light chips so dark crests stay readable. Each image is scaled
+       to fit its chip (object-fit: contain, auto width/height), so nothing is cropped or squashed. */
+    .logos-row { gap: 14px; }
+    .logo-chip {
+      background: var(--card);
+      border: 1px solid var(--rule-mid);
+      border-radius: 16px;
+      width: 180px;
+      height: 112px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-chip img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* ================= OFFER ================= */
+    .offer-section { padding: clamp(60px, 9vw, 110px) 0; text-align: center; }
+    .offer-card {
+      max-width: 560px;
+      margin: 44px auto 0;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 24px;
+      border: 2px solid var(--blue);
+      padding: clamp(26px, 4vw, 36px);
+      text-align: left;
+      box-shadow: 0 30px 90px rgba(32,91,255,0.18);
+    }
+    .offer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .offer-badge {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .offer-badge.dark { background: var(--ink); }
+    .offer-name {
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 18px;
+    }
+    .offer-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .offer-price strong {
+      font-size: clamp(44px, 7vw, 58px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--blue);
+    }
+    .offer-price span { font-size: 15px; color: #6B6B6B; }
+    .offer-perweek { font-size: 13px; color: #6B6B6B; margin-top: 6px; }
+    .offer-list {
+      list-style: none;
+      margin: 24px 0 26px;
+      padding-top: 22px;
+      border-top: 1px solid #E3E4DF;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .offer-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    .offer-list svg { flex-shrink: 0; margin-top: 2px; }
+    .offer-cta { width: 100%; padding: 17px 30px; font-size: 15px; }
+    .offer-cta:hover { background: var(--ink); color: #fff; }
+    .offer-card .offer-fine-in { font-size: 12.5px; color: #6B6B6B; text-align: center; margin-top: 14px; line-height: 1.55; }
+    .offer-card .offer-fine-in a { color: var(--blue); text-decoration: none; }
+    .offer-countdown {
+      text-align: center;
+      font-size: 13px;
+      color: #6B6B6B;
+      margin-top: 14px;
+    }
+    .offer-countdown strong { color: var(--ink); }
+    .offer-fine {
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 22px;
+      line-height: 1.6;
+    }
+    .offer-fine a { color: var(--blue); text-decoration: none; }
+
+    /* ================= FAQ ================= */
+    .faq-section { padding: clamp(60px, 9vw, 110px) 0; }
+    .faq-list {
+      max-width: 760px;
+      margin: 44px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--rule-mid);
+      border-radius: 16px;
+      transition: border-color 0.2s ease;
+    }
+    .faq-item[open] { border-color: #3a3a3a; }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 22px;
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-icon {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--rule-mid);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .faq-item[open] .faq-icon { transform: rotate(45deg); background: var(--blue); border-color: var(--blue); }
+    .faq-answer {
+      padding: 0 22px 22px;
+      font-weight: 300;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .faq-answer a { color: var(--white); }
+
+    /* ================= FINAL CTA ================= */
+    .final-cta {
+      position: relative;
+      padding: clamp(90px, 13vw, 170px) 0;
+      text-align: center;
+      overflow: hidden;
+    }
+    .final-cta-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      opacity: 0.35;
+    }
+    .final-cta::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.35) 35%, rgba(0,0,0,0.35) 65%, #000 100%);
+    }
+    .final-cta .wrap { position: relative; z-index: 2; }
+    .final-cta h2 {
+      font-size: clamp(28px, 4.4vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .final-cta .scarcity { margin-top: 26px; }
+    .final-cta .btn { margin-top: 26px; }
+
+    /* ================= CONTACT ================= */
+    .contact-section {
+      padding: clamp(60px, 9vw, 110px) 0;
+      border-top: 1px solid var(--rule-mid);
+      text-align: center;
+    }
+    .contact-form {
+      max-width: 560px;
+      margin: 40px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      text-align: left;
+    }
+    .contact-form .field-full { grid-column: 1 / -1; }
+    .contact-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .contact-input,
+    .contact-textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--rule-mid);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: 'Geist', sans-serif;
+      font-size: 14px;
+      color: var(--white);
+      transition: border-color 0.2s ease;
+    }
+    .contact-textarea { resize: vertical; min-height: 110px; }
+    .contact-input:focus,
+    .contact-textarea:focus { outline: none; border-color: var(--blue); }
+    .contact-input::placeholder,
+    .contact-textarea::placeholder { color: #6B6B6B; }
+    .contact-submit-row { grid-column: 1 / -1; text-align: center; margin-top: 8px; }
+    .contact-status { grid-column: 1 / -1; font-size: 13.5px; text-align: center; color: var(--muted); }
+    .contact-status.is-success { color: var(--green); }
+    .contact-status.is-error { color: var(--red); }
+
+    /* ================= FOOTER ================= */
+    .footer-mark { width: 100%; overflow: hidden; line-height: 0; }
+    .footer-mark svg { width: 100%; height: auto; display: block; }
+
+    /* ================= STICKY MOBILE CTA ================= */
+    .sticky-cta {
+      position: fixed;
+      left: 12px; right: 12px; bottom: 12px;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(10,10,10,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--rule-mid);
+      border-radius: 999px;
+      padding: 8px 8px 8px 20px;
+      transform: translateY(140%);
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .sticky-cta.show { transform: translateY(0); }
+    .sticky-cta-text { font-size: 13px; line-height: 1.3; }
+    .sticky-cta-text strong { display: block; font-size: 14px; }
+    .sticky-cta-text span { color: var(--muted); font-weight: 300; }
+
+    /* ================= SUBSCRIBE MODAL (same as homepage) ================= */
+    .plan-modal-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .plan-modal-overlay.is-open { display: flex; }
+    .plan-modal {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--rule-mid);
+      border-radius: 20px;
+      padding: 32px clamp(22px, 5vw, 32px) 28px;
+      text-align: left;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+    }
+    .plan-modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--rule-mid);
+      background: transparent;
+      color: var(--white);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .plan-modal-close:hover { border-color: var(--white); }
+    .plan-modal h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 14px 0 4px; }
+    .plan-modal-price { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .plan-modal-label {
+      display: block;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    .plan-modal-input {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--rule-mid);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: 'Geist', sans-serif;
+      font-size: 14px;
+      color: var(--white);
+      transition: border-color 0.2s ease;
+    }
+    .plan-modal-input:focus { outline: none; border-color: var(--blue); }
+    .plan-modal-input::placeholder { color: #6B6B6B; }
+    .plan-modal-error { color: var(--red); font-size: 13px; margin-top: 10px; }
+    .plan-modal-error[hidden] { display: none; }
+    .plan-modal-submit { width: 100%; margin-top: 18px; }
+    .plan-modal-confirm-card {
+      background: var(--card-2);
+      border: 1px solid var(--rule-mid);
+      border-radius: 14px;
+      padding: 16px 16px 14px;
+      margin-bottom: 14px;
+    }
+    .plan-modal-confirm-label {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .plan-modal-confirm-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--white); word-break: break-all; }
+    .plan-modal-confirm-copy { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.55; margin-top: 8px; }
+    .plan-modal-back {
+      display: block; width: 100%; margin-top: 10px;
+      background: transparent; border: none;
+      color: var(--muted);
+      font-family: 'Geist', sans-serif; font-size: 13px;
+      cursor: pointer;
+    }
+    .plan-modal-back:hover { color: var(--white); }
+    .plan-modal-fineprint { font-size: 12px; font-weight: 300; color: var(--muted); line-height: 1.6; margin-top: 18px; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .who-grid,
+      .physio-grid { grid-template-columns: 1fr; }
+      .who-media img { aspect-ratio: 4 / 3; }
+      .feature-row { grid-template-columns: 1fr; text-align: center; }
+      .feature-row.flip .feature-copy,
+      .feature-row.flip .feature-media,
+      .feature-row.flip .physio-media { order: initial; }
+      .feature-row .physio-body p { margin: 0 auto; }
+      .feature-copy p { margin: 0 auto; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .physio-copy { text-align: center; }
+      .physio-body p { max-width: 560px; margin: 0 auto; }
+      .photo-band img { aspect-ratio: 16 / 10; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-spots { display: none; }
+      .contact-form { grid-template-columns: 1fr; }
+      .sticky-cta { display: flex; }
+      .triptych-grid {
+        grid-template-columns: repeat(3, 72%);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .triptych-grid::-webkit-scrollbar { display: none; }
+      .triptych-grid img { scroll-snap-align: start; }
+      .logo-chip { width: calc(50% - 7px); max-width: 160px; height: 104px; }
+    }
+
+    @media (max-width: 520px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .video-frame { border-radius: 16px; aspect-ratio: 16/9; }
+      .play-btn { width: 62px; height: 62px; }
+      .photo-band img,
+      .triptych-grid img,
+      .who-media img { border-radius: 16px; }
+      .scarcity { font-size: 12px; }
+    }
+
+    /* Mobile: shorter hero so the video sits higher, no caption over the video */
+    @media (max-width: 640px) {
+      .hero { min-height: 0; padding: 104px 0 28px; }
+      .hero-sub { display: none; }
+      .video-caption { display: none; }
+    }
+
+    /* ================= RUNNERS: SPOTS COUNTER ================= */
+    .spots-card {
+      max-width: 620px;
+      margin: 40px auto 0;
+      background: var(--card);
+      border: 1px solid var(--rule-mid);
+      border-radius: 20px;
+      padding: 20px 22px 22px;
+      text-align: left;
+    }
+    .spots-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .spots-title { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; }
+    .spots-title .dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--blue);
+      box-shadow: 0 0 0 0 rgba(32,91,255,0.6); animation: pulseBlue 2s infinite; flex-shrink: 0;
+    }
+    @keyframes pulseBlue {
+      0% { box-shadow: 0 0 0 0 rgba(32,91,255,0.55); }
+      70% { box-shadow: 0 0 0 9px rgba(32,91,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(32,91,255,0); }
+    }
+    .spots-note { font-size: 13px; color: var(--muted); font-weight: 300; }
+    .spots-bar { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; margin-top: 16px; }
+    .spots-bar span { height: 22px; border-radius: 6px; background: var(--blue); }
+    .spots-bar span.taken { background: #3A3A3A; }
+    body.is-full .spots-title .dot { background: var(--red); animation: none; }
+    .scarcity .dot { background: var(--blue); animation: pulseBlue 2s infinite; }
+    body.is-full .scarcity .dot { background: var(--red); animation: none; }
+
+    /* ================= RUNNERS: PRICING (same cards as the homepage) ================= */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+      text-align: left;
+    }
+    .pricing-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 20px;
+      border: 2px solid transparent;
+      padding: 24px 20px 26px;
+      font-family: 'Geist', sans-serif;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .pricing-card:hover { transform: translateY(-4px); border-color: rgba(32,91,255,0.3); }
+    .pricing-card:focus-visible { outline: 2px solid #205BFF; outline-offset: 2px; }
+    .pricing-card.selected { border-color: #205BFF; }
+    .pricing-card:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .pricing-select { margin-top: 14px; font-size: 12px; font-weight: 600; color: #205BFF; }
+    .pricing-badge {
+      display: inline-block;
+      background: #205BFF;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .pricing-plan { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .pricing-card.selected .pricing-plan,
+    .pricing-card.selected .pricing-price { color: #205BFF; }
+    .pricing-price { font-size: 15px; font-weight: 700; }
+    .pricing-price span { font-weight: 400; color: #6B6B6B; }
+    .included-row {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      margin: 28px auto 0;
+      max-width: 860px;
+    }
+    .included-row li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--white); }
+    .included-row svg { flex-shrink: 0; }
+    .offer-fine a { color: var(--blue); }
+
+    /* ================= RUNNERS: PHOTO PLACEHOLDERS ================= */
+    /* Swap each .photo-placeholder for an <img> when the running photos are ready. */
+    .photo-placeholder {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 20px;
+      border: 1px dashed #3a3a3a;
+      background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(32,91,255,0.14), transparent 70%), var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .photo-placeholder span {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--label);
+      line-height: 1.6;
+    }
+
+    /* ================= RUNNERS: TEXT LOGO CHIPS (until logo files arrive) ================= */
+    .logo-chip.text { width: auto; min-width: 150px; height: 88px; padding: 14px 22px; }
+    .logo-chip.text span {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .logo-chip.text small { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .logo-chip.text { width: calc(50% - 7px); min-width: 0; }
+    }
+    @media (max-width: 420px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+
+
+    /* ================= INJURY SCROLL (body zooms to each injury as you scroll) ================= */
+    .inj-scroll { position: relative; height: calc(100vh + 7 * 70vh); }
+    .inj-sticky {
+      position: sticky; top: 0;
+      height: 100vh;
+      overflow: hidden;
+      padding-top: 72px;
+    }
+    .inj-grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 0.9fr minmax(0, 1.1fr) 0.9fr;
+      gap: clamp(20px, 3vw, 48px);
+      align-items: center;
+    }
+    .inj-head h2 { margin-top: 18px; font-size: clamp(26px, 3vw, 38px); }
+    .inj-head .section-sub { margin: 16px 0 0; max-width: 340px; }
+    .inj-nav { list-style: none; margin-top: 30px; display: flex; flex-direction: column; gap: 4px; }
+    .inj-nav button {
+      display: flex; align-items: center; gap: 12px;
+      background: none; border: none; cursor: pointer;
+      font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 400;
+      color: var(--label); padding: 6px 0; text-align: left;
+      transition: color 0.3s ease;
+    }
+    .inj-nav button::before {
+      content: ''; width: 8px; height: 8px; flex-shrink: 0;
+      border: 1px solid #3a3a3a; transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .inj-nav button:hover { color: var(--muted); }
+    .inj-nav button.is-active { color: var(--white); font-weight: 600; }
+    .inj-nav button.is-active::before { background: var(--red); border-color: var(--red); }
+
+    .inj-stage {
+      position: relative;
+      height: calc(100vh - 110px);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+              mask-composite: intersect;
+    }
+    .inj-cam { position: absolute; left: 0; top: 0; }
+    .inj-cam img { width: 100%; height: 100%; display: block; max-width: none; }
+    .inj-cam img.inj-front { transition: opacity 0.7s ease; }
+    .inj-cam img.inj-back { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.7s ease; }
+    .inj-cam.show-back img.inj-front { opacity: 0; }
+    .inj-cam.show-back img.inj-back { opacity: 1; }
+    .inj-view {
+      position: absolute; left: 50%; top: 9%; transform: translateX(-50%);
+      font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); background: rgba(10,10,10,0.8); border: 1px solid var(--rule-mid); border-radius: 999px;
+      padding: 6px 12px; opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+    }
+    .inj-view.on { opacity: 1; }
+    /* Dims the upper body slightly so the eye goes to the legs. Delete this div to remove. */
+    .inj-fade {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.32) 38%, rgba(0,0,0,0) 50%);
+    }
+    .inj-glow {
+      position: absolute; width: 160px; height: 160px; margin: -80px 0 0 -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,80,40,0.38) 0%, rgba(232,80,40,0.12) 40%, transparent 70%);
+      mix-blend-mode: screen; pointer-events: none;
+      opacity: 0; transition: opacity 0.5s ease;
+    }
+    .inj-glow.on { opacity: 1; animation: injPulse 2.4s ease-in-out infinite; }
+    @keyframes injPulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.5); } }
+    .inj-target {
+      position: absolute; pointer-events: none;
+      border: 1px solid rgba(248,249,245,0.9);
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.25), 0 0 18px rgba(248,249,245,0.12);
+      opacity: 0; transform: scale(1.35);
+      transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.16,1,0.3,1);
+    }
+    .inj-target::after {
+      content: ''; position: absolute; left: 50%; top: 50%;
+      width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+      background: var(--red);
+      box-shadow: 0 0 10px rgba(232,80,40,0.9);
+    }
+    .inj-target.on { opacity: 1; transform: scale(1); }
+    .inj-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .inj-line line { stroke: rgba(248,249,245,0.55); stroke-width: 1; }
+    .inj-line circle { fill: var(--white); }
+    .inj-line g { opacity: 0; transition: opacity 0.4s ease; }
+    .inj-line g.on { opacity: 1; }
+
+    .inj-cards { position: relative; min-height: 340px; }
+    .inj-card {
+      position: absolute; left: 0; right: 0; top: 50%;
+      background: var(--card);
+      border: 1px solid var(--rule-mid);
+      border-radius: 18px;
+      padding: 24px 24px 26px;
+      opacity: 0; visibility: hidden;
+      transform: translateY(calc(-50% + 14px));
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16,1,0.3,1), visibility 0s linear 0.45s;
+    }
+    .inj-card.is-active {
+      opacity: 1; visibility: visible;
+      transform: translateY(-50%);
+      transition: opacity 0.45s ease 0.1s, transform 0.55s cubic-bezier(0.16,1,0.3,1) 0.1s, visibility 0s;
+    }
+    .inj-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .inj-num { font-family: 'Doto', monospace; font-weight: 700; font-size: 30px; line-height: 1; color: var(--red); }
+    .inj-area {
+      font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); border: 1px solid var(--rule-mid); border-radius: 999px; padding: 6px 12px;
+    }
+    .inj-card h3 { font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; letter-spacing: -0.02em; margin: 18px 0 14px; }
+    .inj-card p { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.65; }
+    .inj-card p + p { margin-top: 12px; }
+    .inj-card p span {
+      display: block; margin-bottom: 4px;
+      font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label);
+    }
+    .inj-card p.inj-sym { color: var(--white); font-weight: 400; }
+    .inj-card .btn { margin-top: 20px; }
+
+    @media (max-width: 900px) {
+      .inj-scroll { height: calc(100svh + 7 * 65svh); }
+      .inj-sticky { height: 100svh; padding-top: 64px; }
+      .inj-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: 8px;
+        align-items: stretch;
+        padding-bottom: 16px;
+      }
+      .inj-head { text-align: center; padding-top: 8px; }
+      .inj-head .eyebrow { display: none; }
+      .inj-head h2 { margin-top: 0; font-size: 24px; }
+      .inj-head .section-sub, .inj-nav { display: none; }
+      .inj-stage { height: auto; min-height: 0; }
+      .inj-cards { min-height: 0; height: 196px; }
+      .inj-card { top: auto; bottom: 0; padding: 16px 18px 18px; transform: translateY(14px); }
+      .inj-card.is-active { transform: translateY(0); }
+      .inj-card h3 { margin: 10px 0 8px; font-size: 19px; }
+      .inj-num { font-size: 22px; }
+      .inj-card p { font-size: 13px; line-height: 1.5; }
+      .inj-card p.inj-how { display: none; }
+      .inj-card .btn { margin-top: 12px; }
+      .inj-line { display: none; }
+    }
+    @media (max-width: 640px) {
+      .inj-grid { padding-bottom: 84px; } /* clears the sticky mobile CTA */
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .inj-glow.on { animation: none; }
+    }
+
+    /* ================= PHOTO SLIDER ================= */
+    .hscroll { position: relative; overflow: hidden; padding: clamp(20px, 4vw, 50px) 0 clamp(40px, 6vw, 70px); }
+    .hscroll-sticky { overflow: visible; }
+    .hscroll-track {
+      display: flex; gap: 14px;
+      padding: 0 max(20px, calc((100vw - 1200px) / 2));
+      will-change: transform;
+    }
+    .hscroll-track img {
+      flex: 0 0 auto;
+      height: min(62vh, 540px);
+      aspect-ratio: 3 / 4;
+      width: auto;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+    @media (max-width: 640px) {
+      .hscroll-track img { height: min(52vh, 96vw); border-radius: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hscroll-sticky { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Inform wordmark, defined once and reused -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="inform-logo" viewBox="0 0 513 100">
+      <path d="M243.471 0C271.479 8.44234e-05 292.791 20.3366 292.791 50C292.791 79.6632 271.479 99.9999 243.471 100C215.614 99.9999 194.303 79.6632 194.303 50C194.303 20.3367 215.614 0.000146969 243.471 0ZM23.1377 98.165H0V1.83496H23.1377V98.165ZM94.126 59.6328V1.83496H115.284V98.165H96.8662L52.417 36.6973V98.165H31.1064V1.83496H53.3301L94.126 59.6328ZM194.243 20.9482H146.294V42.3545H182.676V61.3154H146.294V98.165H123.309V1.83496H194.243V20.9482ZM342.842 1.83496C367.653 1.83525 379.831 13.4568 379.831 31.958C379.831 46.1777 370.849 55.0452 359.128 56.5742C369.327 58.562 375.111 64.5269 376.177 75.8418C377.547 90.0608 378.004 94.6484 381.2 98.165H357.759C355.78 95.5657 354.561 89.2963 353.8 79.0518C353.039 68.1957 348.168 64.6777 338.578 64.6777H319.247V98.165H296.565V1.83496H342.842ZM459.723 59.3262L491.688 1.5293H513V97.8584H491.688V40.0596L459.723 97.8584H438.411V40.0596L406.444 97.8584H385.134L438.411 1.5293H459.723V59.3262ZM243.471 20.3359C227.944 20.3361 218.049 32.1103 218.049 50C218.049 67.8895 227.944 79.662 243.471 79.6621C259.149 79.662 269.044 67.8896 269.044 50C269.044 32.1103 259.149 20.336 243.471 20.3359ZM319.247 46.79H339.188C351.213 46.79 357.149 43.2724 357.149 33.793C357.149 25.2303 351.213 20.4902 339.188 20.4902H319.247V46.79Z" fill="#F8F9F5"/>
+    </symbol>
+    <symbol id="tick" viewBox="0 0 18 18">
+      <circle cx="9" cy="9" r="9" fill="#205BFF"/>
+      <path d="M5.2 9.3l2.4 2.4 5-5.2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+
+  <!-- ================= NAV (logo + one CTA only, so ad traffic stays on the page) ================= -->
+  <header class="nav">
+    <div class="nav-logo" aria-label="INFORM">
+      <svg viewBox="0 0 513 100"><use href="#inform-logo"/></svg>
+    </div>
+    <div class="nav-right">
+      <span class="nav-spots"><span class="nav-dot" aria-hidden="true"></span><span data-spots-short>14 of 20 spots left</span></span>
+      <a href="#offer" class="btn btn--sm js-cta">Claim your spot</a>
+    </div>
+  </header>
+
+  <!-- ================= TITLE ================= -->
+  <section class="hero" id="top">
+    <img class="hero-bg" src="/assets/runners/hero.webp" alt="" loading="eager" style="object-position: 60% 42%;">
+    <div class="wrap">
+      <span class="eyebrow reveal visible">Rehab for runners</span>
+      <h1 class="reveal visible" data-delay="1">Get back to running. <span style="white-space:nowrap">Stay running.</span><span class="ghost-line">1:1 with a physio.</span></h1>
+      <p class="hero-sub reveal visible" data-delay="2">Rehab and strength programs built around your injury, your training and your next race. Programmed and coached by Teneka, physio and runner.</p>
+    </div>
+  </section>
+
+  <!-- ================= VSL ================= -->
+  <section class="video-section">
+    <div class="wrap">
+      <!-- VSL: Vimeo embed (Inform Runners VSL v2 web). Our caption and play button sit over it;
+           clicking play starts the Vimeo player through its postMessage API. -->
+      <div class="video-frame reveal visible" data-delay="3" id="vslFrame">
+        <iframe id="vslVideo" src="https://player.vimeo.com/video/1256113296?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;playsinline=1" width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Inform Runners VSL v2 web"></iframe>
+        <div class="video-caption">RUN YOUR NEXT RACE.<br>WITHOUT THE NIGGLE.</div>
+        <button class="play-btn" aria-label="Play video" id="vslPlayBtn">
+          <svg width="20" height="22" viewBox="0 0 20 22" fill="none"><path d="M19 9.26795C20.3333 10.0378 20.3333 11.9622 19 12.7321L3.25 21.8253C1.91667 22.5951 0.25 21.633 0.25 20.0933L0.25 1.90673C0.25 0.367027 1.91667 -0.595088 3.25 0.174761L19 9.26795Z" fill="white"/></svg>
+        </button>
+      </div>
+      <div class="video-cta reveal visible" data-delay="4">
+        <a href="#offer" class="btn js-cta">Claim your spot</a>
+        <div style="margin-top:18px;">
+          <span class="scarcity">
+            <span class="dot"></span>
+            <span data-spots-left>14 of 20 spots left</span>
+            <span class="sep">/</span>
+            <span class="muted">1:1 with Teneka</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROBLEM (scroll-scrub) ================= -->
+  <section class="stat-section">
+    <div class="wrap">
+      <p class="stat-headline" id="statHeadline"></p>
+    </div>
+  </section>
+
+  <!-- ================= PHOTO BAND ================= -->
+  <section class="photo-band">
+    <div class="wrap">
+      <img class="reveal" src="/assets/runners/band.webp" alt="Group of runners on a Perth road" loading="lazy" style="object-position: center 46%;">
+    </div>
+  </section>
+
+  <!-- ================= WHO IT'S FOR ================= -->
+  <section class="who-section" id="who">
+    <div class="wrap">
+      <div class="who-grid">
+        <div class="who-copy">
+          <span class="eyebrow reveal">Who it&rsquo;s for</span>
+          <h2 class="section-title reveal" data-delay="1">If you want to get to the start line in one piece, this is for you.</h2>
+          <ul class="who-list">
+            <li class="reveal" data-delay="1">
+              <span class="who-num">01</span>
+              <span><strong>You&rsquo;re just starting out</strong><span class="desc">New to running or coming back after time off. Build the strength to add kilometres without breaking down.</span></span>
+            </li>
+            <li class="reveal" data-delay="2">
+              <span class="who-num">02</span>
+              <span><strong>You&rsquo;re training for an event</strong><span class="desc">Your first 5k or your tenth marathon. Strength and rehab built around your training block.</span></span>
+            </li>
+            <li class="reveal" data-delay="3">
+              <span class="who-num">03</span>
+              <span><strong>The same niggle keeps coming back</strong><span class="desc">Shins, knees, Achilles, ITB. If it flares every time the kilometres go up, it&rsquo;s time to fix the weak link.</span></span>
+            </li>
+          </ul>
+        </div>
+        <div class="who-media reveal" data-delay="2">
+          <img src="/assets/runners/who.webp" alt="Runner on a training run" loading="lazy" style="object-position: center 65%;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INJURIES (scroll-driven body zoom) =================
+       Each step zooms the body to an injury, frames it with a target and swaps the card on the right.
+       Focus points and zoom levels live in INJ_STEPS in the script at the bottom of the page. -->
+  <section class="inj-scroll" id="injuries">
+    <div class="inj-sticky">
+      <div class="wrap inj-grid">
+        <div class="inj-head">
+          <span class="eyebrow">What we rehab</span>
+          <h2 class="section-title">Common running injuries.<span class="ghost-line">Rehabbed properly.</span></h2>
+          <p class="section-sub">If it&rsquo;s stopping you from running, Teneka can build you a plan to get back.</p>
+          <ol class="inj-nav" id="injNav">
+            <li><button type="button" data-step="1">ITB syndrome</button></li>
+            <li><button type="button" data-step="2">Runner&rsquo;s knee</button></li>
+            <li><button type="button" data-step="3">ACL rehab</button></li>
+            <li><button type="button" data-step="4">Shin splints</button></li>
+            <li><button type="button" data-step="5">Achilles tendinopathy</button></li>
+            <li><button type="button" data-step="6">Something else?</button></li>
+          </ol>
+        </div>
+
+        <div class="inj-stage" id="injStage">
+          <div class="inj-cam" id="injCam">
+            <img class="inj-front" src="/assets/runners/body-front.webp" width="1800" height="3200" alt="X-ray style figure of a runner's body" decoding="async">
+            <img class="inj-back" src="/assets/runners/body-back.webp" width="1800" height="3200" alt="" decoding="async">
+            <div class="inj-fade"></div>
+          </div>
+          <div class="inj-glow" id="injGlow"></div>
+          <span class="inj-view" id="injView">Rear view</span>
+          <div class="inj-target"></div>
+          <div class="inj-target"></div>
+          <div class="inj-target"></div>
+          <div class="inj-target"></div>
+        </div>
+
+        <div class="inj-cards" id="injCards">
+          <article class="inj-card is-active" data-step="0">
+            <div class="inj-card-top"><span class="inj-num">06</span><span class="inj-area">Below the hip</span></div>
+            <h3>Where does it hurt?</h3>
+            <p class="inj-sym">Most running injuries live in the lower body. Keep scrolling to find yours.</p>
+          </article>
+          <article class="inj-card" data-step="1">
+            <div class="inj-card-top"><span class="inj-num">01</span><span class="inj-area">Outside of the knee</span></div>
+            <h3>ITB syndrome</h3>
+            <p class="inj-sym"><span>Sound familiar?</span>Sharp pain on the outside of your knee that kicks in a few kilometres into a run.</p>
+            <p class="inj-how"><span>How we rehab it</span>Smarter management of your running load, while building your lower body strength.</p>
+          </article>
+          <article class="inj-card" data-step="2">
+            <div class="inj-card-top"><span class="inj-num">02</span><span class="inj-area">Front of the knee</span></div>
+            <h3>Runner&rsquo;s knee</h3>
+            <p class="inj-sym"><span>Sound familiar?</span>An ache around or behind your kneecap. Worse on hills, stairs or after sitting.</p>
+            <p class="inj-how"><span>How we rehab it</span>Strength training to improve how your body absorbs the load of running, combined with smarter running load management.</p>
+          </article>
+          <article class="inj-card" data-step="3">
+            <div class="inj-card-top"><span class="inj-num">03</span><span class="inj-area">Inside the knee</span></div>
+            <h3>ACL rehab</h3>
+            <p class="inj-sym"><span>Sound familiar?</span>You&rsquo;re coming back from an ACL injury or reconstruction and want to run again.</p>
+            <p class="inj-how"><span>How we rehab it</span>From early strength work through to your first runs back, one stage at a time.</p>
+          </article>
+          <article class="inj-card" data-step="4">
+            <div class="inj-card-top"><span class="inj-num">04</span><span class="inj-area">Lower leg</span></div>
+            <h3>Shin splints</h3>
+            <p class="inj-sym"><span>Sound familiar?</span>Aching along the inside of your shin that builds as the kilometres go up.</p>
+            <p class="inj-how"><span>How we rehab it</span>Build the strength and load tolerance your lower legs need to keep running.</p>
+          </article>
+          <article class="inj-card" data-step="5">
+            <div class="inj-card-top"><span class="inj-num">05</span><span class="inj-area">Back of the heel</span></div>
+            <h3>Achilles tendinopathy</h3>
+            <p class="inj-sym"><span>Sound familiar?</span>Stiff and sore at the back of your heel, especially first thing in the morning.</p>
+            <p class="inj-how"><span>How we rehab it</span>Load the tendon back up step by step so it can handle your kilometres again.</p>
+          </article>
+          <article class="inj-card" data-step="6">
+            <div class="inj-card-top"><span class="inj-num">06</span><span class="inj-area">Anywhere else</span></div>
+            <h3>Something else?</h3>
+            <p class="inj-sym"><span>Sound familiar?</span>Hamstrings, calves, plantar fascia, hips.</p>
+            <p class="inj-how"><span>How we rehab it</span>Tell Teneka what&rsquo;s going on and she&rsquo;ll build your plan around it.</p>
+            <a href="#offer" class="btn btn--sm js-cta">Claim your spot</a>
+          </article>
+        </div>
+      </div>
+      <svg class="inj-line" id="injLine" aria-hidden="true"><g><line x1="0" y1="0" x2="0" y2="0"/><circle r="3" cx="0" cy="0"/></g></svg>
+    </div>
+  </section>
+
+  <!-- ================= TENEKA ================= -->
+  <section class="physio-section" id="physio" style="padding-top:0;">
+    <div class="wrap">
+      <div class="feature-row flip" id="teneka" style="padding-top: clamp(10px, 2vw, 20px);">
+        <div class="feature-copy reveal">
+          <span class="eyebrow">Your physio</span>
+          <h3>Work 1:1 with Teneka.<span class="ghost-line">Your physio is one message away.</span></h3>
+          <div class="physio-body">
+            <p>Teneka Araya is a physio and a runner. She&rsquo;s completing her Master&rsquo;s in sport and exercise, has worked in professional sport, and now runs her own clinic, helping runners every single day.</p>
+            <p>Running injuries are one of her areas of expertise. As a runner herself, she&rsquo;s completed five marathons and is training for an Ironman 70.3.</p>
+            <p>Dealing with an injury? Message her in the app and get an answer from the person who wrote your plan.</p>
+            <p>She built Inform to bridge the gap between professional sport and everyday runners.</p>
+            <p class="strong">No generic running app. You get Teneka, 1:1.</p>
+          </div>
+        </div>
+        <div class="physio-media reveal" data-delay="1">
+          <img src="/assets/landing-v2/physio-treatment.webp" alt="Teneka treating an athlete" loading="lazy">
+          <div class="physio-tag">
+            <strong>Teneka Araya</strong>
+            <span>Physio &middot; Runner</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGOS: text chips for now. To use a logo, replace the chip's <span> with
+           <img src="/assets/runners/logos/<file>" alt="<name>" loading="lazy"> (same as the off-season page). -->
+      <div class="logos reveal">
+        <div class="logos-label">Worked with</div>
+        <div class="logos-row">
+          <div class="logo-chip"><img src="/assets/runners/logos/bbc-run-club.png" alt="Banana Bread Chasers (BBC Run Club)" loading="lazy"></div>
+          <div class="logo-chip"><img src="/assets/runners/logos/the-dash.png" alt="The Dash" loading="lazy"></div>
+          <div class="logo-chip"><img src="/assets/runners/logos/perth-glory.png" alt="Perth Glory FC" loading="lazy" style="max-height:80px;"></div>
+          <div class="logo-chip"><img src="/assets/runners/logos/western-knights-white.png" alt="Western Knights Soccer Club" loading="lazy"></div>
+          <div class="logo-chip"><img src="/assets/runners/logos/cockburn-city-white.png" alt="Cockburn City Soccer Club" loading="lazy"></div>
+          <div class="logo-chip"><img src="/assets/runners/logos/peel-thunder-white.png" alt="Peel Thunder Football Club" loading="lazy"></div>
+        </div>
+        <div class="logos-label" style="margin-top:40px;">Training for one of these?</div>
+        <div class="logos-row">
+          <div class="logo-chip" style="width:230px;"><img src="/assets/runners/logos/perth-running-festival.png" alt="Perth Running Festival" loading="lazy"></div>
+          <div class="logo-chip"><img src="/assets/runners/logos/freo-running-festival.png" alt="Fremantle Running Festival (Freo Half Marathon)" loading="lazy" style="max-height:84px;"></div>
+          <div class="logo-chip"><img src="/assets/runners/logos/hbf-run-for-a-reason.png" alt="HBF Run for a Reason" loading="lazy"></div>
+          <div class="logo-chip"><img src="/assets/runners/logos/melbourne-marathon-white.png" alt="Nike Melbourne Marathon Festival" loading="lazy"></div>
+          <div class="logo-chip" style="width:230px;"><img src="/assets/runners/logos/world-marathon-majors-white.png" alt="Abbott World Marathon Majors" loading="lazy"></div>
+          <!-- PLACEHOLDER: swap for the IRONMAN 70.3 logo file -->
+          <div class="logo-chip text"><span>IRONMAN<small>70.3</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURE ROWS ================= -->
+  <section id="how-it-works" class="features-intro">
+    <div class="wrap">
+
+      <div class="center">
+        <span class="eyebrow reveal">The program</span>
+        <h2 class="section-title reveal" data-delay="1">Physio-led rehab and strength.<span class="ghost-line">Built for one runner. You.</span></h2>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-copy reveal">
+          <span class="eyebrow">Individualised</span>
+          <h3>Not a generic plan off a running app.<span class="ghost-line">Built around your injury, your training and your race.</span></h3>
+          <p>Before anything gets assigned, Teneka looks at your injury, your running history, how many kilometres you&rsquo;re doing and what you&rsquo;re training for. A first-time half marathoner with sore shins doesn&rsquo;t need the same plan as a marathoner with a cranky Achilles. Yours is written for you.</p>
+        </div>
+        <div class="feature-media mockup reveal" data-delay="1">
+          <img src="/assets/runners/app-dashboard.webp" width="1300" height="1004" alt="Inform app dashboard showing today's strength session and rehab progress" loading="lazy">
+        </div>
+      </div>
+
+      <div class="feature-row flip">
+        <div class="feature-copy reveal">
+          <span class="eyebrow">In-app messaging</span>
+          <h3>Got a question? Ask Teneka.<span class="ghost-line">Right there in the app, between sessions.</span></h3>
+          <p>Not sure you&rsquo;re doing an exercise right? Knee feeling off after your long run? Send Teneka a message. She wrote your plan, so she can tweak it on the spot, and you hear back the same day.</p>
+        </div>
+        <div class="feature-media mockup reveal" data-delay="1">
+          <img src="/assets/runners/app-messaging.webp" width="1300" height="1004" alt="Inform app messages with Teneka" loading="lazy">
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-copy reveal">
+          <span class="eyebrow">Progress tracking</span>
+          <h3>See yourself getting back.<span class="ghost-line">Don&rsquo;t just hope you are.</span></h3>
+          <p>Every session logged. Strength, running and mobility tracked week to week, so your plan builds as you do and you know when you&rsquo;re ready to add kilometres.</p>
+        </div>
+        <div class="feature-media mockup reveal" data-delay="1">
+          <img src="/assets/runners/app-plan.webp" width="1300" height="1004" alt="Inform app rehab plan showing phases and goals" loading="lazy">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= WHAT'S IN THE APP ================= -->
+  <section class="grid-section" id="included">
+    <div class="wrap">
+      <span class="eyebrow reveal">Access to the app</span>
+      <h2 class="section-title reveal" data-delay="1">Everything you need to run again.<span class="ghost-line">In one app.</span></h2>
+
+      <div class="card-grid">
+        <div class="card reveal" data-delay="1">
+          <div class="card-num">01</div>
+          <div class="card-label">Strength program</div>
+          <div class="card-desc">Built around your injury, your training and your race.</div>
+        </div>
+        <div class="card reveal" data-delay="2">
+          <div class="card-num">02</div>
+          <div class="card-label">Conditioning</div>
+          <div class="card-desc">Off-feet conditioning for when you can&rsquo;t run, so you keep your fitness.</div>
+        </div>
+        <div class="card reveal" data-delay="3">
+          <div class="card-num">03</div>
+          <div class="card-label">Return-to-run plan</div>
+          <div class="card-desc">A structured build back into running. Not based on guesswork.</div>
+        </div>
+        <div class="card reveal" data-delay="4">
+          <div class="card-num">04</div>
+          <div class="card-label">In-app messaging</div>
+          <div class="card-desc">A direct line to Teneka, with replies the same day.</div>
+        </div>
+        <div class="card reveal" data-delay="5">
+          <div class="card-num">05</div>
+          <div class="card-label">Progress tracking</div>
+          <div class="card-desc">See your strength and running come back week by week.</div>
+        </div>
+        <div class="card reveal" data-delay="6">
+          <div class="card-num">06</div>
+          <div class="card-label">Mobility</div>
+          <div class="card-desc">Added if you need it, for hips, calves and ankles that move the way a runner needs.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHOTO SLIDER (scrolls sideways as you scroll down) ================= -->
+  <section class="hscroll" id="gallery">
+    <div class="hscroll-sticky">
+      <div class="hscroll-track" id="hscrollTrack">
+          <img src="/assets/runners/gallery/run-1.webp" alt="Three runners with medals after the Fremantle Fun Run" loading="lazy" style="object-position: center 50%;">
+          <img src="/assets/runners/gallery/run-2.webp" alt="Runner holding his Halong Bay Heritage Marathon finisher medal" loading="lazy" style="object-position: center 35%;">
+          <img src="/assets/runners/gallery/run-3.webp" alt="Runner in an Inform singlet after the Perth 5K" loading="lazy" style="object-position: center 45%;">
+          <img src="/assets/runners/gallery/run-4.webp" alt="Two runners hugging at a marathon finish line" loading="lazy" style="object-position: 46% center;">
+          <img src="/assets/runners/gallery/run-5.webp" alt="Runner in an Inform singlet celebrating at the Fremantle Running Festival" loading="lazy" style="object-position: center 40%;">
+          <img src="/assets/runners/gallery/run-6.webp" alt="Runner waving as she finishes the Perth Running Festival 10km at Optus Stadium" loading="lazy" style="object-position: 55% center;">
+          <img src="/assets/runners/gallery/run-7.webp" alt="Runners racing a night marathon" loading="lazy" style="object-position: 50% 60%;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="grid-section" id="steps">
+    <div class="wrap">
+      <span class="eyebrow reveal">How it works</span>
+      <h2 class="section-title reveal" data-delay="1">Three steps.<span class="ghost-line">Start this week.</span></h2>
+
+      <div class="card-grid">
+        <div class="card reveal" data-delay="1">
+          <div class="card-num">01</div>
+          <div class="card-label">Claim your spot</div>
+          <div class="card-desc">Claim your spot below and pay securely through Stripe.</div>
+        </div>
+        <div class="card reveal" data-delay="2">
+          <div class="card-num">02</div>
+          <div class="card-label">Download the app</div>
+          <div class="card-desc">Grab the Inform app and log in with the details we email you.</div>
+        </div>
+        <div class="card reveal" data-delay="3">
+          <div class="card-num">03</div>
+          <div class="card-label">Get your plan</div>
+          <div class="card-desc">Tell Teneka about your injury, your running and your next race. Your plan is ready within 1 to 2 days.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OFFER / PRICING ================= -->
+  <section class="offer-section" id="offer">
+    <div class="wrap">
+      <span class="eyebrow reveal visible">Claim your spot</span>
+      <h2 class="section-title reveal visible" data-delay="1">Claim your spot.<span class="ghost-line">Get back to running.</span></h2>
+      <p class="section-sub reveal visible" data-delay="2">We&rsquo;re keeping this to 20 runners so Teneka can give every one of them proper 1:1 attention.</p>
+
+      <div class="spots-card reveal visible" data-delay="3">
+        <div class="spots-head">
+          <span class="spots-title"><span class="dot"></span><span data-spots-left>14 of 20 spots left</span></span>
+          <span class="spots-note" data-spots-taken>6 spots taken</span>
+        </div>
+        <div class="spots-bar" id="spotsBar" aria-hidden="true"></div>
+      </div>
+
+      <!-- SINGLE PLAN: 3-month program. To change it, edit the data-plan attributes on the button
+           (plan keys: weekly, monthly, three_month, bi_year) and the copy in this card. -->
+      <div class="offer-card reveal visible" data-delay="4">
+        <div class="offer-top">
+          <span class="offer-badge dark">1:1 with Teneka</span>
+        </div>
+        <div class="offer-name">3-month runners program</div>
+        <div class="offer-price"><strong>$499</strong><span>/ 3 months</span></div>
+        <div class="offer-perweek">About $38 a week. Enough time to rehab properly or build to a race.</div>
+        <ul class="offer-list">
+          <li><svg width="18" height="18"><use href="#tick"/></svg>1:1 with Teneka, physio and runner</li>
+          <li><svg width="18" height="18"><use href="#tick"/></svg>Rehab and strength built around your injury and your race</li>
+          <li><svg width="18" height="18"><use href="#tick"/></svg>Return-to-run plan</li>
+          <li><svg width="18" height="18"><use href="#tick"/></svg>Same-day messaging in the app</li>
+          <li><svg width="18" height="18"><use href="#tick"/></svg>Remote, anywhere in Australia</li>
+        </ul>
+        <button type="button" class="btn btn--blue offer-cta" data-plan="three_month" data-plan-label="3-months" data-plan-price="$499/qtr">Claim your spot</button>
+        <p class="offer-fine-in">Billed every 3 months. Cancel anytime. Secure checkout via Stripe. <a href="/manage.html">Manage subscription &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUBSCRIBE MODAL ================= -->
+  <div class="plan-modal-overlay" id="planModalOverlay" role="dialog" aria-modal="true" aria-labelledby="planModalTitle" aria-hidden="true">
+    <div class="plan-modal" id="planModal">
+      <button type="button" class="plan-modal-close" id="planModalClose" aria-label="Close">&times;</button>
+      <span class="eyebrow">Runners program</span>
+      <h3 id="planModalTitle">Claim your spot</h3>
+      <p class="plan-modal-price" id="planModalPlanPrice">3-months &middot; $499/qtr</p>
+      <form id="planModalForm" novalidate>
+        <div id="planModalEmailStep">
+          <label class="plan-modal-label" for="planModalEmail">Email address</label>
+          <input class="plan-modal-input" id="planModalEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <p class="plan-modal-error" id="planModalError" hidden></p>
+          <button type="submit" class="btn plan-modal-submit" id="planModalSubmit">Continue</button>
+        </div>
+        <div id="planModalConfirmStep" hidden>
+          <div class="plan-modal-confirm-card">
+            <div class="plan-modal-confirm-label">Inform account</div>
+            <div class="plan-modal-confirm-name" id="planModalConfirmName"></div>
+            <p class="plan-modal-confirm-copy" id="planModalConfirmCopy"></p>
+          </div>
+          <div id="planModalOtpBlock">
+            <label class="plan-modal-label" for="planModalOtp">Verification code</label>
+            <input class="plan-modal-input" id="planModalOtp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" maxlength="12">
+            <p class="plan-modal-fineprint" style="margin:8px 0 0;">We sent a code to this email. Enter it to continue.</p>
+          </div>
+          <p class="plan-modal-error" id="planModalConfirmError" hidden></p>
+          <button type="button" class="btn plan-modal-submit" id="planModalConfirmPay">Continue to payment</button>
+          <button type="button" class="plan-modal-back" id="planModalResendOtp">Resend code</button>
+          <button type="button" class="plan-modal-back" id="planModalBack">Use a different email</button>
+        </div>
+      </form>
+      <p class="plan-modal-fineprint">You&rsquo;ll verify your email, then pay securely via Stripe. After payment, download the Inform app and log in with the details we email you.</p>
+    </div>
+  </div>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq-section" id="faq">
+    <div class="wrap center">
+      <span class="eyebrow reveal">FAQ</span>
+      <h2 class="section-title reveal" data-delay="1">Questions, answered.</h2>
+
+      <div class="faq-list" style="text-align:left;">
+        <details class="faq-item reveal">
+          <summary>Who is this for?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="#F8F9F5" stroke-width="1.5"/></svg></span></summary>
+          <div class="faq-answer">Runners at any level. Most are training for a half or full marathon, but it works just as well for your first 5k or your tenth marathon. If you&rsquo;re injured, or you want to stop getting injured, it&rsquo;s for you.</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>I&rsquo;m injured right now. Can I keep running?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="#F8F9F5" stroke-width="1.5"/></svg></span></summary>
+          <div class="faq-answer">It depends on the injury. Teneka will assess it, but here&rsquo;s what she can promise: you won&rsquo;t just be told to rest. You&rsquo;ll get a plan to get you back running.</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>I&rsquo;ve got a race coming up. Is there enough time?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="#F8F9F5" stroke-width="1.5"/></svg></span></summary>
+          <div class="faq-answer">Tell Teneka your race date when you sign up. She&rsquo;ll plan around it and be straight with you about what&rsquo;s realistic.</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Is it in person?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="#F8F9F5" stroke-width="1.5"/></svg></span></summary>
+          <div class="faq-answer">The program is fully remote through the Inform app, so you can do it from anywhere in Australia. If you&rsquo;re based in Perth, you can also see Teneka in person at her clinic.</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Do I need a gym?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="#F8F9F5" stroke-width="1.5"/></svg></span></summary>
+          <div class="faq-answer">A gym is ideal but not required. Tell Teneka what equipment you have and she&rsquo;ll build your plan around it.</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>What happens after I pay?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="#F8F9F5" stroke-width="1.5"/></svg></span></summary>
+          <div class="faq-answer">You&rsquo;ll get an email with your Inform login. Download the app, log in and answer a few questions about your injury, your running and your goals. Your plan is ready within 1 to 2 days.</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>How much is it? Can I cancel?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="#F8F9F5" stroke-width="1.5"/></svg></span></summary>
+          <div class="faq-answer">$499 every 3 months. Three months gives you time to rehab an injury or build to a race properly. You can cancel anytime from <a href="/manage.html">Manage subscription</a>.</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Why only 20 spots?<span class="faq-icon"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="#F8F9F5" stroke-width="1.5"/></svg></span></summary>
+          <div class="faq-answer">Because Teneka writes and manages every plan 1:1. Keeping the group small is how every runner gets real attention, not a copy and paste plan.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final-cta">
+    <img class="final-cta-bg" src="/assets/runners/final.webp" alt="" loading="lazy" style="object-position: center 60%;">
+    <div class="wrap">
+      <h2 class="reveal">Your next start line is waiting.<span class="ghost-line">Get there in one piece.</span></h2>
+      <div class="reveal" data-delay="1">
+        <span class="scarcity">
+          <span class="dot"></span>
+          <span data-spots-left>14 of 20 spots left</span>
+          <span class="sep">/</span>
+          <span class="muted">1:1 with Teneka</span>
+        </span>
+      </div>
+      <div class="reveal" data-delay="2">
+        <a href="#offer" class="btn js-cta">Claim your spot</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact-section" id="contact">
+    <div class="wrap">
+      <span class="eyebrow reveal">Get in touch</span>
+      <h2 class="section-title reveal" data-delay="1">Not sure if it&rsquo;s right for you?<span class="ghost-line">Send us a message.</span></h2>
+
+      <form class="contact-form reveal" data-delay="2" id="contactForm">
+        <input type="hidden" name="_subject" value="Runners program enquiry">
+        <input type="hidden" name="source" value="Runners landing page">
+        <div>
+          <label class="contact-label" for="contactName">Name</label>
+          <input class="contact-input" id="contactName" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+        </div>
+        <div>
+          <label class="contact-label" for="contactEmail">Email</label>
+          <input class="contact-input" id="contactEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="field-full">
+          <label class="contact-label" for="contactPhone">Phone (optional)</label>
+          <input class="contact-input" id="contactPhone" name="phone" type="tel" placeholder="04xx xxx xxx" autocomplete="tel">
+        </div>
+        <div class="field-full">
+          <label class="contact-label" for="contactMessage">Message</label>
+          <textarea class="contact-textarea" id="contactMessage" name="message" placeholder="Tell us about your injury, your running and your next race" required></textarea>
+        </div>
+        <div class="contact-submit-row">
+          <button type="submit" class="btn" id="contactSubmitBtn">Send message</button>
+        </div>
+        <p class="contact-status" id="contactStatus" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <div class="footer-mark" aria-label="INFORM">
+    <svg viewBox="0 0 513 100" preserveAspectRatio="xMidYMid meet"><use href="#inform-logo"/></svg>
+  </div>
+
+  <!-- ================= STICKY MOBILE CTA ================= -->
+  <div class="sticky-cta" id="stickyCta" aria-hidden="true">
+    <div class="sticky-cta-text"><strong>$499 / 3 months</strong><span data-spots-left>14 of 20 spots left</span></div>
+    <a href="#offer" class="btn btn--sm js-cta" tabindex="-1">Claim your spot</a>
+  </div>
+
+
+  <script>
+    // ============ SPOTS (update these as spots fill) ============
+    // Change SPOTS.taken when someone signs up. When every spot is taken the page shows "Fully booked"
+    // and the plan buttons switch off.
+    var SPOTS = { total: 20, taken: 6 };
+    var OFFER = { plan: 'three_month', label: '3-months', price: '$499/qtr' };
+
+    (function () {
+      var left = Math.max(0, SPOTS.total - SPOTS.taken);
+      function setAll(selector, html) {
+        document.querySelectorAll(selector).forEach(function (el) { el.innerHTML = html; });
+      }
+      var bar = document.getElementById('spotsBar');
+      if (bar) {
+        var html = '';
+        for (var i = 0; i < SPOTS.total; i++) html += '<span' + (i < SPOTS.taken ? ' class="taken"' : '') + '></span>';
+        bar.innerHTML = html;
+      }
+      if (left === 0) {
+        document.body.classList.add('is-full');
+        setAll('[data-spots-left]', 'Fully booked');
+        setAll('[data-spots-short]', 'Fully booked');
+        setAll('[data-spots-taken]', 'All ' + SPOTS.total + ' spots taken');
+        document.querySelectorAll('.js-cta').forEach(function (a) {
+          a.setAttribute('href', '#contact');
+          a.textContent = 'Join the waitlist';
+        });
+        document.querySelectorAll('button[data-plan]').forEach(function (c) { c.disabled = true; });
+        return;
+      }
+      var label = left + ' of ' + SPOTS.total + ' spots left';
+      setAll('[data-spots-left]', label);
+      setAll('[data-spots-short]', label);
+      setAll('[data-spots-taken]', SPOTS.taken === 1 ? '1 spot taken' : SPOTS.taken + ' spots taken');
+    }());
+
+    // ============ IN-PAGE ANCHOR SCROLL ============
+    (function () {
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var id = link.getAttribute('href').slice(1);
+          var target = document.getElementById(id);
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }());
+
+    // ============ SCROLL REVEAL ============
+    (function () {
+      var reveals = document.querySelectorAll('.reveal:not(.visible)');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(function (el) { obs.observe(el); });
+    }());
+
+    // ============ VSL PLAYBACK ============
+    (function () {
+      var frame = document.getElementById('vslFrame');
+      var video = document.getElementById('vslVideo');
+      var playBtn = document.getElementById('vslPlayBtn');
+      if (!frame || !video || !playBtn) return;
+      // Vimeo player API over postMessage (no extra script needed).
+      var ORIGIN = 'https://player.vimeo.com';
+      function send(method, value) {
+        if (!video.contentWindow) return;
+        var msg = { method: method };
+        if (value !== undefined) msg.value = value;
+        video.contentWindow.postMessage(JSON.stringify(msg), ORIGIN);
+      }
+      window.addEventListener('message', function (e) {
+        if (e.origin !== ORIGIN || e.source !== video.contentWindow) return;
+        var data = e.data;
+        try { if (typeof data === 'string') data = JSON.parse(data); } catch (err) { return; }
+        if (!data) return;
+        if (data.event === 'ready') send('addEventListener', 'finish');
+        if (data.event === 'finish') frame.classList.remove('playing');
+      });
+      video.addEventListener('load', function () { send('addEventListener', 'finish'); });
+      playBtn.addEventListener('click', function () {
+        send('play');
+        frame.classList.add('playing');
+      });
+    }());
+
+    // ============ SCROLL-SCRUBBED TEXT ============
+    (function () {
+      var el = document.getElementById('statHeadline');
+      if (!el) return;
+      var text = "Most running injuries don't come out of nowhere. You add the kilometres, skip the strength work and push through the niggle. Then three weeks out from race day, your body has had enough.";
+      el.innerHTML = text.split(' ').map(function (w) {
+        return '<span class="word">' + w + '</span>';
+      }).join(' ');
+      var words = el.querySelectorAll('.word');
+
+      function update() {
+        var rect = el.getBoundingClientRect();
+        var vh = window.innerHeight;
+        var start = vh * 0.9;
+        var end = vh * 0.15 - rect.height;
+        var progress = (start - rect.top) / (start - end);
+        progress = Math.max(0, Math.min(1, progress));
+        var active = Math.round(progress * words.length);
+        words.forEach(function (w, i) { w.classList.toggle('lit', i < active); });
+      }
+      var ticking = false;
+      function onScroll() {
+        if (!ticking) {
+          requestAnimationFrame(function () { update(); ticking = false; });
+          ticking = true;
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    }());
+
+    // ============ STICKY MOBILE CTA ============
+    // Shows once the VSL is scrolled past, hides while the offer card is on screen.
+    (function () {
+      var bar = document.getElementById('stickyCta');
+      var vsl = document.getElementById('vslFrame');
+      var offer = document.getElementById('offer');
+      if (!bar || !vsl || !offer || !('IntersectionObserver' in window)) return;
+      var pastVsl = false, offerVisible = false;
+      function sync() {
+        var show = pastVsl && !offerVisible;
+        bar.classList.toggle('show', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        var link = bar.querySelector('a');
+        if (link) link.tabIndex = show ? 0 : -1;
+      }
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { pastVsl = !e.isIntersecting && e.boundingClientRect.top < 0; });
+        sync();
+      }).observe(vsl);
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { offerVisible = e.isIntersecting; });
+        sync();
+      }, { threshold: 0.1 }).observe(offer);
+    }());
+
+    // ============ CHECKOUT (Stripe by email + OTP, same backend as homepage) ============
+    //   POST {API_BASE}/public/billing/lookup               { email }
+    //   POST {API_BASE}/public/billing/subscribe/request-otp { email }
+    //   POST {API_BASE}/public/billing/checkout             { email, plan, otp }
+    (function () {
+      var DEFAULT_API_BASE = 'https://backend.informapp.com.au';
+      var params = new URLSearchParams(window.location.search);
+      var API_BASE = (params.get('api') || window.INFORM_API_BASE || DEFAULT_API_BASE).replace(/\/$/, '');
+      var LOOKUP_ENDPOINT = API_BASE + '/public/billing/lookup';
+      var SUBSCRIBE_OTP_ENDPOINT = API_BASE + '/public/billing/subscribe/request-otp';
+      var CHECKOUT_ENDPOINT = API_BASE + '/public/billing/checkout';
+
+      var planCards = document.querySelectorAll('button[data-plan]');
+      var trigger = planCards[0];
+      var planPriceEl = document.getElementById('planModalPlanPrice');
+      var overlay = document.getElementById('planModalOverlay');
+      var closeBtn = document.getElementById('planModalClose');
+      var form = document.getElementById('planModalForm');
+      var emailStep = document.getElementById('planModalEmailStep');
+      var confirmStep = document.getElementById('planModalConfirmStep');
+      var emailInput = document.getElementById('planModalEmail');
+      var otpInput = document.getElementById('planModalOtp');
+      var otpBlock = document.getElementById('planModalOtpBlock');
+      var errorEl = document.getElementById('planModalError');
+      var confirmErrorEl = document.getElementById('planModalConfirmError');
+      var submitBtn = document.getElementById('planModalSubmit');
+      var confirmNameEl = document.getElementById('planModalConfirmName');
+      var confirmCopyEl = document.getElementById('planModalConfirmCopy');
+      var confirmPayBtn = document.getElementById('planModalConfirmPay');
+      var resendOtpBtn = document.getElementById('planModalResendOtp');
+      var backBtn = document.getElementById('planModalBack');
+      if (!trigger || !overlay || !form) return;
+
+      var checkedEmail = '';
+      var lastFocusedEl = null;
+      var otpSentForEmail = '';
+      var otpRequestInFlight = null;
+
+      function parseJson(res) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          return { ok: res.ok, body: body };
+        });
+      }
+      function showError(el, message) { el.textContent = message; el.hidden = false; }
+      function clearError(el) { el.hidden = true; el.textContent = ''; }
+      function apiMessage(body, fallback) {
+        return (body && (body.systemMessage || body.detail || body.message)) || fallback;
+      }
+      function resetSubmit() { submitBtn.disabled = false; submitBtn.textContent = 'Continue'; }
+
+      function showEmailStep() {
+        confirmStep.hidden = true;
+        emailStep.hidden = false;
+        resetSubmit();
+        otpInput.value = '';
+        otpSentForEmail = '';
+        otpRequestInFlight = null;
+        clearError(errorEl);
+        clearError(confirmErrorEl);
+      }
+      function showConfirmStep() {
+        emailStep.hidden = true;
+        confirmStep.hidden = false;
+        clearError(confirmErrorEl);
+      }
+
+      function requestSubscribeOtp(options) {
+        var force = options && options.force;
+        if (!checkedEmail) return Promise.resolve(false);
+        if (!force && otpSentForEmail === checkedEmail) return Promise.resolve(true);
+        if (otpRequestInFlight) return otpRequestInFlight;
+        otpRequestInFlight = fetch(SUBSCRIBE_OTP_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: checkedEmail })
+        })
+          .then(parseJson)
+          .then(function (result) {
+            otpRequestInFlight = null;
+            if (!result.ok) {
+              showError(confirmErrorEl, apiMessage(result.body, 'Could not send verification code.'));
+              return false;
+            }
+            otpSentForEmail = checkedEmail;
+            return true;
+          })
+          .catch(function () {
+            otpRequestInFlight = null;
+            showError(confirmErrorEl, 'Network error. Could not send verification code.');
+            return false;
+          });
+        return otpRequestInFlight;
+      }
+
+      function openModal() {
+        if (document.body.classList.contains('is-full')) return;
+        checkedEmail = '';
+        form.reset();
+        showEmailStep();
+        lastFocusedEl = document.activeElement;
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        setTimeout(function () { emailInput.focus(); }, 30);
+      }
+      function closeModal() {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+      }
+
+      planCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          if (card.disabled) return;
+          planCards.forEach(function (c) { c.classList.toggle('selected', c === card); });
+          OFFER.plan = card.getAttribute('data-plan');
+          OFFER.label = card.getAttribute('data-plan-label') || '';
+          OFFER.price = card.getAttribute('data-plan-price') || '';
+          if (planPriceEl) planPriceEl.innerHTML = OFFER.label + ' &middot; ' + OFFER.price;
+          openModal();
+        });
+      });
+      closeBtn.addEventListener('click', closeModal);
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
+      });
+      backBtn.addEventListener('click', function () { showEmailStep(); emailInput.focus(); });
+      resendOtpBtn.addEventListener('click', function () {
+        clearError(confirmErrorEl);
+        resendOtpBtn.textContent = 'Sending...';
+        requestSubscribeOtp({ force: true }).then(function (ok) {
+          resendOtpBtn.textContent = 'Resend code';
+          if (ok) otpInput.focus();
+        });
+      });
+
+      function isValidEmail(value) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value); }
+
+      function startCheckout() {
+        if (!checkedEmail || confirmPayBtn.disabled) return;
+        clearError(confirmErrorEl);
+        var otp = otpInput.value.trim();
+        if (!otp) {
+          showError(confirmErrorEl, 'Enter the verification code we emailed you.');
+          otpInput.focus();
+          return;
+        }
+        confirmPayBtn.disabled = true;
+        confirmPayBtn.textContent = 'Redirecting to payment...';
+        fetch(CHECKOUT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: checkedEmail, plan: OFFER.plan, otp: otp })
+        })
+          .then(parseJson)
+          .then(function (result) {
+            var checkoutUrl = result.body && result.body.data && result.body.data.checkoutUrl;
+            if (!result.ok || !checkoutUrl) {
+              showError(confirmErrorEl, apiMessage(result.body, 'Could not start checkout. Please try again.'));
+              confirmPayBtn.disabled = false;
+              confirmPayBtn.textContent = 'Continue to payment';
+              return;
+            }
+            window.location.href = checkoutUrl;
+          })
+          .catch(function () {
+            showError(confirmErrorEl, 'Network error. Please check your connection and try again.');
+            confirmPayBtn.disabled = false;
+            confirmPayBtn.textContent = 'Continue to payment';
+          });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!confirmStep.hidden) { startCheckout(); return; }
+        clearError(errorEl);
+        var email = emailInput.value.trim();
+        if (!isValidEmail(email)) {
+          showError(errorEl, 'Enter a valid email address.');
+          emailInput.focus();
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Checking...';
+        fetch(LOOKUP_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        })
+          .then(parseJson)
+          .then(function (result) {
+            var data = (result.body && result.body.data) || {};
+            if (!result.ok) {
+              showError(errorEl, apiMessage(result.body, 'Could not check this email.'));
+              resetSubmit();
+              return;
+            }
+            checkedEmail = email;
+            otpSentForEmail = '';
+            otpBlock.hidden = false;
+            resendOtpBtn.hidden = false;
+
+            if (data.exists) {
+              confirmNameEl.textContent = data.fullName || 'Inform member';
+              if (data.alreadySubscribed) {
+                confirmCopyEl.innerHTML = 'This account already has an active Inform subscription. <a href="/manage.html?email=' + encodeURIComponent(email) + '" style="color:#205BFF;">Manage it here</a>, or <a href="#contact" id="planModalContactLink" style="color:#205BFF;">message us</a> to join the runners program.';
+                confirmPayBtn.disabled = true;
+                confirmPayBtn.textContent = 'Already subscribed';
+                otpBlock.hidden = true;
+                resendOtpBtn.hidden = true;
+                showConfirmStep();
+                resetSubmit();
+                var contactLink = document.getElementById('planModalContactLink');
+                if (contactLink) contactLink.addEventListener('click', function (ev) {
+                  ev.preventDefault();
+                  closeModal();
+                  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                });
+                return;
+              }
+              confirmCopyEl.textContent = 'Welcome back. Enter the code we just emailed you, then head to payment.';
+            } else {
+              confirmNameEl.textContent = email;
+              confirmCopyEl.textContent = 'Enter the code we just emailed you, then pay. We\'ll create your Inform account and email your login details so you can download the app and start.';
+            }
+            confirmPayBtn.disabled = false;
+            confirmPayBtn.textContent = 'Continue to payment';
+            showConfirmStep();
+            resetSubmit();
+            requestSubscribeOtp().then(function (ok) {
+              if (ok) setTimeout(function () { otpInput.focus(); }, 30);
+            });
+          })
+          .catch(function () {
+            showError(errorEl, 'Network error. Please check your connection and try again.');
+            resetSubmit();
+          });
+      });
+
+      confirmPayBtn.addEventListener('click', startCheckout);
+    }());
+
+    // ============ CONTACT FORM (same Formspree endpoint as homepage) ============
+    (function () {
+      var CONTACT_ENDPOINT = 'https://formspree.io/f/mvkgrpzo';
+      var form = document.getElementById('contactForm');
+      if (!form) return;
+      var submitBtn = document.getElementById('contactSubmitBtn');
+      var statusEl = document.getElementById('contactStatus');
+      function setStatus(text, kind) {
+        statusEl.textContent = text;
+        statusEl.hidden = false;
+        statusEl.classList.remove('is-success', 'is-error');
+        if (kind) statusEl.classList.add(kind);
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        statusEl.hidden = true;
+        fetch(CONTACT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        })
+          .then(function (res) {
+            if (res.ok) { form.reset(); setStatus('Thanks. We\'ll be in touch shortly.', 'is-success'); }
+            else { setStatus('Something went wrong. Please try again.', 'is-error'); }
+          })
+          .catch(function () { setStatus('Network error. Please check your connection and try again.', 'is-error'); })
+          .then(function () { submitBtn.disabled = false; submitBtn.textContent = 'Send message'; });
+      });
+    }());
+  </script>
+
+  <script>
+    /* Photo slider: drifts the row of photos sideways while the section passes through the screen. Never pins the page. */
+    (function () {
+      var sec = document.getElementById('gallery');
+      var track = document.getElementById('hscrollTrack');
+      if (!sec || !track) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var r = sec.getBoundingClientRect();
+        var range = window.innerHeight + sec.offsetHeight;
+        var p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / range));
+        var dist = Math.max(0, track.scrollWidth - window.innerWidth);
+        track.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
+      }
+      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      track.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', onScroll); });
+      update();
+    })();
+  </script>
+  <script>
+    /* Injury scroll: zooms the body to each injury as the section scrolls past.
+       Points are fractions of the body image (x from left, y from top).
+       f = camera focus, s = zoom, t = targets [x, y, width, height] (width and height as fractions of image height). */
+    var INJ_STEPS = [
+      { f: [0.475, 0.50],  s: 1,   t: [] },                                   // 0 overview
+      { f: [0.352, 0.69],  s: 3.0, t: [[0.352, 0.69,  0.035, 0.045]] },       // 1 ITB (outside of the knee, just below the joint)
+      { f: [0.392, 0.667], s: 3.2, t: [[0.392, 0.667, 0.045, 0.045]] },       // 2 runner's knee (centre of the kneecap)
+      { f: [0.555, 0.675], s: 3.4, t: [[0.555, 0.675, 0.04,  0.04]] },        // 3 ACL
+      { f: [0.40,  0.815], s: 3.0, t: [[0.40,  0.815, 0.035, 0.06]] },        // 4 shin splints (lower third, inner edge of the shin)
+      { f: [0.548, 0.86],  s: 3.0, t: [[0.548, 0.86,  0.03,  0.06]], back: true }, // 5 Achilles (rear view, tendon above the heel)
+      { f: [0.475, 0.65],  s: 1.5, t: [[0.386, 0.477, 0.035, 0.035],          // 6 something else: hip,
+                                       [0.57,  0.585, 0.04,  0.06],           //   hamstring,
+                                       [0.585, 0.725, 0.035, 0.05],           //   calf,
+                                       [0.385, 0.895, 0.05,  0.03]] }         //   plantar fascia
+    ];
+    (function () {
+      var sec = document.getElementById('injuries');
+      var stage = document.getElementById('injStage');
+      var cam = document.getElementById('injCam');
+      var glow = document.getElementById('injGlow');
+      var cardsWrap = document.getElementById('injCards');
+      var line = document.getElementById('injLine');
+      var viewTag = document.getElementById('injView');
+      if (!sec || !stage || !cam) return;
+      var sticky = sec.querySelector('.inj-sticky');
+      var lineG = line.querySelector('g'), lineEl = line.querySelector('line'), dot = line.querySelector('circle');
+      var targets = stage.querySelectorAll('.inj-target');
+      var cards = cardsWrap.querySelectorAll('.inj-card');
+      var navBtns = document.querySelectorAll('#injNav button');
+      var IMG_RATIO = 1800 / 3200;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var N = INJ_STEPS.length;
+      var step = -1;
+      var c = { x: INJ_STEPS[0].f[0], y: INJ_STEPS[0].f[1], s: 1 };
+      var running = false, inView = false;
+
+      function progressStep() {
+        var r = sec.getBoundingClientRect();
+        var total = sec.offsetHeight - window.innerHeight;
+        var p = total > 0 ? Math.min(0.9999, Math.max(0, -r.top / total)) : 0;
+        return Math.floor(p * N);
+      }
+
+      function setStep(i) {
+        if (i === step) return;
+        step = i;
+        cards.forEach(function (cd) { cd.classList.toggle('is-active', +cd.getAttribute('data-step') === i); });
+        navBtns.forEach(function (b) { b.classList.toggle('is-active', +b.getAttribute('data-step') === i); });
+        targets.forEach(function (t) { t.classList.remove('on'); });
+        glow.classList.remove('on');
+        lineG.classList.remove('on');
+        var back = !!(INJ_STEPS[i] && INJ_STEPS[i].back);
+        cam.classList.toggle('show-back', back);
+        if (viewTag) viewTag.classList.toggle('on', back);
+        kick();
+      }
+
+      function render() {
+        var st = INJ_STEPS[step] || INJ_STEPS[0];
+        var k = reduce ? 1 : 0.085;
+        c.x += (st.f[0] - c.x) * k;
+        c.y += (st.f[1] - c.y) * k;
+        c.s += (st.s - c.s) * k;
+
+        var sw = stage.clientWidth, sh = stage.clientHeight;
+        var h0 = sh * 0.94, w0 = h0 * IMG_RATIO;
+        var cx = sw / 2, cy = sh / 2;
+        // Size the image directly (not CSS scale) so the browser redraws it sharp at every zoom level
+        cam.style.width = (w0 * c.s).toFixed(1) + 'px';
+        cam.style.height = (h0 * c.s).toFixed(1) + 'px';
+        cam.style.transform = 'translate3d(' + (cx - c.x * w0 * c.s).toFixed(1) + 'px,' + (cy - c.y * h0 * c.s).toFixed(1) + 'px,0)';
+
+        var settled = Math.abs(st.s - c.s) / st.s < 0.06 && Math.abs(st.f[1] - c.y) < 0.01 && Math.abs(st.f[0] - c.x) < 0.01;
+        targets.forEach(function (el, n) {
+          var t = st.t[n];
+          if (!t) { el.classList.remove('on'); return; }
+          var px = cx + (t[0] - c.x) * w0 * c.s, py = cy + (t[1] - c.y) * h0 * c.s;
+          var tw = Math.max(22, t[2] * h0 * c.s), th = Math.max(22, t[3] * h0 * c.s);
+          el.style.left = (px - tw / 2) + 'px';
+          el.style.top = (py - th / 2) + 'px';
+          el.style.width = tw + 'px';
+          el.style.height = th + 'px';
+          if (settled) el.classList.add('on');
+          if (n === 0) {
+            glow.style.left = px + 'px';
+            glow.style.top = py + 'px';
+            glow.style.transform = 'scale(' + Math.max(0.6, Math.min(1.6, Math.max(tw, th) / 90)).toFixed(2) + ')';
+          }
+        });
+        if (settled && st.t.length) glow.classList.add('on');
+
+        // Leader line from the target to the active card (desktop, single-target steps only)
+        var card = cardsWrap.querySelector('.inj-card.is-active');
+        if (st.t.length === 1 && card && line.offsetParent !== null) {
+          var sr = sticky.getBoundingClientRect(), gr = stage.getBoundingClientRect(), crd = card.getBoundingClientRect();
+          var t0 = targets[0];
+          var x1 = gr.left - sr.left + parseFloat(t0.style.left) + parseFloat(t0.style.width);
+          var y1 = gr.top - sr.top + parseFloat(t0.style.top) + parseFloat(t0.style.height) / 2;
+          var x2 = crd.left - sr.left - 10, y2 = crd.top - sr.top + 40;
+          lineEl.setAttribute('x1', x1.toFixed(1)); lineEl.setAttribute('y1', y1.toFixed(1));
+          lineEl.setAttribute('x2', x2.toFixed(1)); lineEl.setAttribute('y2', y2.toFixed(1));
+          dot.setAttribute('cx', x2.toFixed(1)); dot.setAttribute('cy', y2.toFixed(1));
+          if (settled) lineG.classList.add('on');
+        } else {
+          lineG.classList.remove('on');
+        }
+
+        var moving = Math.abs(st.s - c.s) > 0.0005 || Math.abs(st.f[0] - c.x) > 0.0002 || Math.abs(st.f[1] - c.y) > 0.0002;
+        if (moving && inView) requestAnimationFrame(render); else running = false;
+      }
+
+      function kick() { if (!running) { running = true; requestAnimationFrame(render); } }
+      function onScroll() { if (inView) { setStep(progressStep()); kick(); } }
+
+      navBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var i = +b.getAttribute('data-step');
+          var total = sec.offsetHeight - window.innerHeight;
+          var y = sec.getBoundingClientRect().top + window.pageYOffset + (i + 0.5) / N * total;
+          window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          inView = entries[0].isIntersecting;
+          if (inView) onScroll();
+        }).observe(sec);
+      } else { inView = true; }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', function () { running = false; kick(); });
+      setStep(progressStep());
+      kick();
+    })();
+  </script>
+</body>
+</html>
