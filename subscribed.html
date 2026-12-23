@@ -2,6 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+<script>
+  // Keep the Stripe session id out of analytics: save it for this tab, then drop it from the address bar
+  // before Google Tag Manager reads the page URL.
+  (function () {
+    try {
+      var u = new URL(window.location.href);
+      var id = u.searchParams.get('session_id');
+      if (!id) return;
+      sessionStorage.setItem('inform_session_id', id);
+      u.searchParams.delete('session_id');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  })();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PZZZSFX4');</script>
+<!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>INFORM — Subscription confirmed.</title>
   <link rel="icon" type="image/png" href="favicon.png">
@@ -165,6 +186,10 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZZZSFX4"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <div id="page">
 
@@ -204,7 +229,9 @@
       var bodyEl = document.getElementById('statusBody');
       var titleEl = document.getElementById('statusTitle');
       var params = new URLSearchParams(window.location.search);
+      // The head script moves session_id from the URL into sessionStorage before GTM loads.
       var sessionId = params.get('session_id');
+      if (!sessionId) { try { sessionId = sessionStorage.getItem('inform_session_id'); } catch (e) {} }
 
       var CLAIM_COPY = 'Check your email for your Inform login details (email + temporary password), then open the Inform app and sign in. Your plan is already active.';
       var SIGN_IN_COPY = 'Your plan is active. Open the Inform app and sign in with this email &mdash; if you are already signed in, go back and refresh to unlock it.';
@@ -234,6 +261,19 @@
         } catch (e) {}
       }
 
+      // GA4 sign_up (via GTM custom event): once per checkout session, only after the backend
+      // confirms the plan is active. Carries no email, name or session id.
+      function trackSignUp() {
+        try {
+          if (!sessionId) return;
+          var doneKey = 'inform_signup_tracked_' + sessionId;
+          if (localStorage.getItem(doneKey)) return;
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'sign_up_confirmed', method: 'stripe_checkout' });
+          localStorage.setItem(doneKey, '1');
+        } catch (e) {}
+      }
+
       if (!sessionId) {
         show(CLAIM_COPY);
         return;
@@ -256,6 +296,7 @@
             return;
           }
           show(data.accountCreated ? CLAIM_COPY : SIGN_IN_COPY);
+          trackSignUp();
           trackPurchase();
         })
         .catch(function () {
